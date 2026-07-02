@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Reprodutor Humano — Curso Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b2352;
+  --ink-soft:#5b5187;
+  --paper:#fffaf0;
+  --paper-alt:#ffe9d6;
+  --paper-card:#ffffff;
+  --teal:#0ecfb4;
+  --teal-deep:#0c9488;
+  --teal-pale:#d3fdf3;
+  --coral:#ff6f5e;
+  --coral-pale:#ffe1da;
+  --rose:#ff5da2;
+  --rose-pale:#ffe0ef;
+  --slate:#5b8dff;
+  --slate-pale:#e3ebff;
+  --gold:#ffb400;
+  --gold-pale:#fff1cc;
+  --line:#ffdca8;
+  --shadow: 0 8px 22px -6px rgba(91,81,135,0.22);
+  --radius: 18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Quicksand', sans-serif;
+  font-size:17.5px;
+  font-weight:500;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold-pale);}
+h1,h2,h3,h4{font-family:'Baloo 2', sans-serif; font-weight:700; color:var(--teal-deep); line-height:1.2; margin:0 0 .5em;}
+p{margin:0 0 1em;}
+a{color:var(--teal);}
+.mono{font-family:'Baloo 2', sans-serif;}
+
+/* ---------- Layout shell ---------- */
+.app{display:flex; min-height:100vh;}
+.sidebar{
+  width:280px; flex:0 0 280px;
+  background:var(--teal-deep);
+  color:#eef5f2;
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  padding:28px 0 40px;
+  border-radius:0 28px 28px 0;
+}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:#2a6f66; border-radius:6px;}
+.brand{
+  padding:0 24px 22px; margin-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.brand .eyebrow{font-family:'Baloo 2', sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8fe9d8; margin-bottom:8px;}
+.brand h1{font-size:22px; color:#fff; margin:0 0 6px; line-height:1.2;}
+.brand .sub{font-size:13px; color:#a9ecdc;}
+.progress-wrap{padding:16px 24px 4px;}
+.progress-label{font-family:'Baloo 2', sans-serif; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#8fe9d8; display:flex; justify-content:space-between; margin-bottom:6px;}
+.progress-bar{height:8px; background:rgba(255,255,255,0.18); border-radius:20px; overflow:hidden;}
+.progress-fill{height:100%; width:0%; background:linear-gradient(90deg,#ff6f5e,#e8a23c); transition:width .3s ease;}
+nav.toc{padding:10px 10px 0;}
+nav.toc a{
+  display:block; text-decoration:none; color:#d7f7ee;
+  font-size:14.5px; font-weight:600; padding:9px 16px; border-radius:14px; margin:3px 8px;
+  border-left:2px solid transparent;
+}
+nav.toc a:hover{background:rgba(255,255,255,0.06); color:#fff;}
+nav.toc a.active{background:rgba(255,111,94,0.22); border-left-color:var(--coral); color:#fff; font-weight:700;}
+nav.toc .part-label{
+  font-family:'Baloo 2', sans-serif; font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:#6fd6c1; padding:16px 14px 4px; margin-top:6px;
+}
+
+main{flex:1; min-width:0;}
+.hero{
+  padding:70px 60px 50px; max-width:920px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(28,124,114,0.10), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(224,105,60,0.08), transparent 50%);
+}
+.hero .kicker{font-family:'Baloo 2', sans-serif; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--coral); margin-bottom:14px;}
+.hero h1{font-size:54px; font-weight:800; margin-bottom:18px;}
+.hero h1 em{font-style:italic; color:var(--coral); font-weight:500;}
+.hero .lede{font-size:19px; color:var(--ink-soft); max-width:680px;}
+.hero .meta-row{display:flex; gap:28px; margin-top:34px; flex-wrap:wrap;}
+.hero .meta-item{border-left:2px solid var(--line); padding-left:14px;}
+.hero .meta-item .num{font-family:'Baloo 2', sans-serif; font-size:26px; color:var(--teal-deep); font-weight:600;}
+.hero .meta-item .lab{font-size:12.5px; color:var(--ink-soft);}
+
+.chapter{max-width:920px; padding:36px 60px 10px; scroll-margin-top:20px;}
+.chapter-head{display:flex; align-items:baseline; gap:16px; margin-bottom:6px; padding-top:26px; border-top:1px solid var(--line);}
+.chapter:first-of-type .chapter-head{border-top:none;}
+.chapter-num{font-family:'Baloo 2', sans-serif; font-size:14px; color:var(--coral); font-weight:600;}
+.chapter-head h2{font-size:34px; margin:0;}
+.chapter-dek{color:var(--ink-soft); font-size:16px; margin:6px 0 26px; max-width:680px;}
+
+h3.section-h{font-size:23px; color:var(--teal-deep); margin-top:38px; border-bottom: 2px solid var(--paper-alt); padding-bottom:8px;}
+h4.sub-h{font-size:18px; color:var(--rose); margin-top:26px;}
+
+/* concept box */
+.concept{
+  background:var(--paper-card); border:1px solid var(--line); border-left:6px solid var(--teal);
+  border-radius:var(--radius); padding:20px 24px; margin:22px 0; box-shadow:var(--shadow);
+}
+.concept .tag{font-family:'Baloo 2', sans-serif; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; display:block;}
+.concept.male{border-left-color:var(--slate);}
+.concept.male .tag{color:var(--slate);}
+.concept.female{border-left-color:var(--rose);}
+.concept.female .tag{color:var(--rose);}
+.concept.gold{border-left-color:var(--gold);}
+.concept.gold .tag{color:var(--gold);}
+
+.definition{
+  background:var(--teal-pale); border-radius:var(--radius); padding:16px 20px; margin:18px 0;
+  font-size:16px;
+}
+.definition b.term{color:var(--teal-deep); font-family:'Baloo 2', sans-serif; font-weight:600;}
+
+.analogy{
+  background:var(--gold-pale); border-radius:var(--radius); padding:16px 20px; margin:18px 0;
+  border:1px dashed #ffcf5c;
+}
+.analogy .tag{font-weight:700; color:var(--gold); font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px; display:block;}
+
+.callout-warn{
+  background:var(--coral-pale); border-radius:var(--radius); padding:16px 20px; margin:18px 0; border-left:6px solid var(--coral);
+}
+.callout-warn .tag{color:var(--coral); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px; display:block;}
+
+/* tables */
+table{width:100%; border-collapse:separate; border-spacing:0; margin:20px 0; font-size:15.5px; background:var(--paper-card); box-shadow:var(--shadow); border-radius:16px; overflow:hidden;}
+th,td{padding:13px 16px; text-align:left; border-bottom:1px solid var(--line);}
+th{background:var(--teal-deep); color:#fff; font-family:'Baloo 2', sans-serif; font-size:12px; letter-spacing:.05em; text-transform:uppercase; font-weight:500;}
+tr:nth-child(even) td{background:var(--paper-alt);}
+
+ul,ol{padding-left:22px;}
+li{margin-bottom:6px;}
+
+/* accordion (FAQ / exercises) */
+details.acc{
+  background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius);
+  margin:12px 0; padding:0; box-shadow:var(--shadow); overflow:hidden;
+}
+details.acc summary{
+  cursor:pointer; padding:14px 20px; font-weight:600; color:var(--teal-deep); list-style:none;
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+}
+details.acc summary::-webkit-details-marker{display:none;}
+details.acc summary:after{content:"+"; font-size:24px; color:var(--coral); font-family:'Baloo 2', sans-serif; font-weight:800; transition:transform .2s;}
+details.acc[open] summary:after{transform:rotate(45deg);}
+details.acc .acc-body{padding:0 20px 18px; border-top:1px solid var(--paper-alt); padding-top:14px;}
+
+/* exercise blocks */
+.exercise{
+  border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:16px 0;
+  background:var(--paper-card);
+}
+.exercise .ex-level{
+  display:inline-block; font-family:'Baloo 2', sans-serif; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em;
+  padding:3px 9px; border-radius:20px; margin-bottom:10px;
+}
+.lvl-basico{background:var(--teal-pale); color:var(--teal-deep);}
+.lvl-intermediario{background:var(--gold-pale); color:var(--gold);}
+.lvl-avancado{background:var(--rose-pale); color:var(--rose);}
+.reveal-btn{
+  background:var(--teal); color:#fff; border:none; padding:10px 20px; border-radius:24px;
+  font-family:'Quicksand',sans-serif; font-weight:700; font-size:14px; cursor:pointer; margin-top:10px;
+}
+.reveal-btn:hover{background:var(--teal-deep);}
+.answer-box{
+  margin-top:12px; padding:14px 18px; background:var(--teal-pale); border-radius:var(--radius);
+  display:none; border-left:3px solid var(--teal);
+}
+.answer-box.show{display:block;}
+
+/* flashcards */
+.flash-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:22px 0;}
+.flash{
+  perspective:1200px; height:150px; cursor:pointer;
+}
+.flash-inner{position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d;}
+.flash.flip .flash-inner{transform:rotateY(180deg);}
+.flash-face{
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:22px;
+  padding:16px; display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:15px; font-weight:600; box-shadow:var(--shadow);
+}
+.flash-front{background:var(--slate); color:#fff; font-family:'Baloo 2', sans-serif; font-size:17px; font-weight:600;}
+.flash-back{background:var(--paper-card); border:1px solid var(--line); color:var(--ink); transform:rotateY(180deg);}
+.flash-hint{font-family:'Baloo 2', sans-serif; font-size:9.5px; opacity:.6; position:absolute; bottom:6px; right:10px;}
+
+/* mnemonic card */
+.mnemo{
+  background:var(--rose-pale); border-radius:var(--radius); padding:18px 22px; margin:16px 0;
+  border-left:6px solid var(--rose);
+}
+.mnemo .tag{color:var(--rose); font-weight:700; text-transform:uppercase; font-size:12.5px; letter-spacing:.06em; margin-bottom:6px; display:block;}
+
+/* summary chapter box */
+.chapter-summary{
+  background:var(--teal-deep); color:#eaf3f0; border-radius:24px; padding:26px 30px; margin:34px 0 10px;
+}
+.chapter-summary h4{color:#fff; font-size:15px; text-transform:uppercase; letter-spacing:.08em; font-family:'Baloo 2', sans-serif; margin-bottom:14px;}
+.chapter-summary ul{padding-left:20px;}
+.chapter-summary li{margin-bottom:8px; color:#d3e8e2;}
+
+/* small labels */
+.badge{display:inline-block; font-family:'Baloo 2', sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:5px 14px; border-radius:20px; background:var(--slate-pale); color:var(--slate); margin-right:6px;}
+.badge.f{background:var(--rose-pale); color:var(--rose);}
+
+hr.div{border:none; border-top:1px solid var(--line); margin:44px 0;}
+
+footer.book-end{padding:50px 60px 90px; max-width:920px; color:var(--ink-soft); font-size:14.5px;}
+
+/* svg diagram wrap */
+.diagram-wrap{background:var(--paper-card); border:2px solid var(--line); border-radius:26px; padding:22px; margin:24px 0; box-shadow:var(--shadow); text-align:center;}
+.diagram-cap{font-size:13px; color:var(--ink-soft); margin-top:10px; font-style:italic;}
+
+@media(max-width:880px){
+  .app{flex-direction:column;}
+  .sidebar{position:relative; width:100%; height:auto; flex:none;}
+  .hero,.chapter,footer.book-end{padding-left:22px; padding-right:22px;}
+  .hero h1{font-size:34px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="eyebrow">Ciências · 8º ano</div>
+    <h1>Sistema Reprodutor Humano</h1>
+    <div class="sub">Curso completo &amp; livro de referência</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progresso de leitura</span><span id="progPct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+  <nav class="toc" id="tocNav">
+    <div class="part-label">Abertura</div>
+    <a href="#intro">0 · Como usar</a>
+    <a href="#cap1">1 · Introdução</a>
+    <a href="#cap2">2 · Contexto histórico</a>
+    <a href="#cap3">3 · Fundamentos</a>
+    <div class="part-label">Puberdade &amp; hormônios</div>
+    <a href="#cap4">4 · Eixo hormonal</a>
+    <div class="part-label">Sistema masculino</div>
+    <a href="#cap5">5 · Anatomia masculina</a>
+    <a href="#cap6">6 · Espermatogênese</a>
+    <div class="part-label">Sistema feminino</div>
+    <a href="#cap7">7 · Anatomia feminina</a>
+    <a href="#cap8">8 · Hormônios femininos</a>
+    <a href="#cap9">9 · Ciclo menstrual</a>
+    <div class="part-label">Reprodução</div>
+    <a href="#cap10">10 · Fecundação</a>
+    <a href="#cap11">11 · Gestação e parto</a>
+    <div class="part-label">Consolidação</div>
+    <a href="#cap12">12 · Comparações</a>
+    <a href="#cap13">13 · Erros comuns</a>
+    <a href="#cap14">14 · Curiosidades</a>
+    <a href="#cap15">15 · Mnemônicos</a>
+    <a href="#cap16">16 · Exercícios</a>
+    <a href="#cap17">17 · Perguntas frequentes</a>
+    <a href="#cap18">18 · Revisão geral</a>
+    <a href="#cap19">19 · Conclusão</a>
+  </nav>
+</aside>
+
+<main id="mainScroll">
+
+<section class="hero" id="intro">
+  <div class="kicker">Livro-texto de referência · Nível universitário adaptado</div>
+  <h1>O corpo que <em>continua</em> a vida</h1>
+  <p class="lede">Um curso completo, do zero absoluto até os detalhes finos, sobre puberdade, anatomia genital masculina e feminina, hormônios, ciclo menstrual, fecundação e gestação — construído para ser lido como um livro e estudado como uma apostila.</p>
+  <div class="meta-row">
+    <div class="meta-item"><div class="num">19</div><div class="lab">capítulos</div></div>
+    <div class="meta-item"><div class="num">40+</div><div class="lab">conceitos definidos</div></div>
+    <div class="meta-item"><div class="num">30+</div><div class="lab">exercícios comentados</div></div>
+    <div class="meta-item"><div class="num">0</div><div class="lab">pré-requisitos</div></div>
+  </div>
+
+  <div class="concept gold" style="margin-top:36px;">
+    <span class="tag">Como usar este material</span>
+    <p>Este documento foi escrito para ser lido <b>na ordem</b>, porque cada capítulo constrói vocabulário e ideias que o próximo capítulo usa sem re-explicar do zero. Use o menu à esquerda para navegar. Toda palavra técnica nova aparece em <b>negrito</b> na primeira vez e é definida logo em seguida em uma caixa azul-esverdeada (<span class="mono">"Definição"</span>). Caixas amarelas trazem analogias. Caixas coral trazem alertas sobre erros comuns. No final de cada capítulo há um resumo, e no capítulo 16 há exercícios de três níveis — clique em "Ver resposta comentada" para conferir seu raciocínio.</p>
+  </div>
+</section>
+
+<div class="chapter" id="cap1">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 01</span><h2>Introdução completa ao tema</h2></div>
+<p class="chapter-dek">O que é o sistema reprodutor, por que ele existe do ponto de vista biológico, e por que estudá-lo é estudar o próprio funcionamento do corpo — não apenas "reprodução".</p>
+
+<h3 class="section-h">1.1 — O que significa "sistema" em biologia</h3>
+<p>Antes de falar em sistema <b>reprodutor</b>, precisamos entender o que um cientista quer dizer quando usa a palavra <b>sistema</b> dentro do corpo humano.</p>
+<div class="definition"><b class="term">Sistema (em anatomia e fisiologia):</b> um conjunto de órgãos diferentes que trabalham juntos, de forma coordenada, para realizar uma função específica que nenhum desses órgãos conseguiria realizar sozinho. Por exemplo, o sistema digestório não é só o estômago — é boca, esôfago, estômago, intestinos, fígado e pâncreas, todos cooperando para transformar alimento em nutrientes utilizáveis.</div>
+<p>O corpo humano é organizado em vários níveis, do menor para o maior, e é essencial entender essa hierarquia antes de avançar, porque vamos usá-la o tempo todo:</p>
+<ol>
+<li><b>Células</b> — as menores unidades vivas do corpo (por exemplo, uma célula do testículo ou uma célula do ovário).</li>
+<li><b>Tecidos</b> — grupos de células semelhantes que trabalham juntas (por exemplo, o tecido muscular liso da parede do útero).</li>
+<li><b>Órgãos</b> — estruturas formadas por diferentes tecidos organizados para uma função (por exemplo, o útero, o testículo, o ovário).</li>
+<li><b>Sistemas</b> — conjuntos de órgãos que cooperam (por exemplo, o sistema genital feminino, formado por ovários, tubas uterinas, útero e vagina).</li>
+<li><b>Organismo</b> — o corpo inteiro, resultado da soma de todos os sistemas funcionando juntos.</li>
+</ol>
+
+<div class="analogy"><span class="tag">Analogia</span>Pense em uma orquestra. Um músico sozinho (célula) toca uma nota. Um naipe de cordas (tecido) toca uma linha melódica. Um instrumento completo com seu músico (órgão) toca uma parte inteira. A orquestra toda (sistema) executa uma sinfonia. E o concerto completo, com todas as orquestras de todos os sistemas do corpo tocando ao mesmo tempo em sincronia, é o organismo vivo.</div>
+
+<h3 class="section-h">1.2 — O que é, especificamente, o sistema reprodutor</h3>
+<div class="definition"><b class="term">Sistema reprodutor (ou sistema genital):</b> o conjunto de órgãos responsáveis por produzir células sexuais (chamadas <b>gametas</b>), por permitir que essas células se encontrem (fecundação) e, no caso do organismo do sexo feminino, por sustentar o desenvolvimento de um novo ser humano até o nascimento.</div>
+
+<p>É importante destacar, logo de início, uma ideia central que vamos repetir ao longo de todo este material: <b>existem dois sistemas reprodutores no ser humano</b> — o sistema genital masculino e o sistema genital feminino — e eles são complementares. Cada um produz um tipo de gameta:</p>
+<ul>
+<li>O sistema genital masculino produz <b>espermatozoides</b>.</li>
+<li>O sistema genital feminino produz <b>óvulos</b> (também chamados de ovócitos).</li>
+</ul>
+<div class="definition"><b class="term">Gameta:</b> célula sexual especializada, produzida pelos órgãos reprodutores, que carrega metade da informação genética (DNA) de um indivíduo. Quando um gameta masculino se une a um gameta feminino, forma-se uma nova célula com a informação genética completa — o início de um novo ser humano.</div>
+
+<h3 class="section-h">1.3 — Por que este sistema é diferente de todos os outros</h3>
+<p>Se você comparar o sistema reprodutor com o sistema respiratório, digestório ou circulatório, vai notar uma diferença fundamental, que muitos estudantes não percebem à primeira vista:</p>
+<div class="concept">
+<span class="tag">Conceito-chave</span>
+<p><b>Todos os outros sistemas do corpo existem para manter aquele indivíduo específico vivo.</b> O sistema respiratório leva oxigênio para você. O sistema digestório nutre você. O sistema circulatório transporta substâncias pelo seu corpo. Se algum desses sistemas parar de funcionar, o indivíduo morre.</p>
+<p>O sistema reprodutor é diferente: ele não é necessário para a sobrevivência do indivíduo. Uma pessoa vive perfeitamente bem sem nunca usar seu sistema reprodutor para reproduzir. A função desse sistema não é manter aquele corpo vivo — é permitir a <b>continuidade da espécie</b>, ou seja, garantir que existam novos indivíduos depois que os atuais morrerem.</p>
+</div>
+<p>Essa diferença explica por que o sistema reprodutor é controlado de forma tão diferente dos outros: ele fica "desligado" (em estado imaturo, de baixa atividade) durante toda a infância e só é "ativado" na puberdade, quando o corpo amadurece o suficiente para, futuramente, sustentar uma gestação com segurança. Vamos entender esse processo de ativação em detalhes no Capítulo 4.</p>
+
+<h3 class="section-h">1.4 — Por que vale a pena estudar isso a fundo</h3>
+<p>Existem pelo menos quatro razões sólidas para estudar o sistema reprodutor com profundidade, e não apenas de forma superficial:</p>
+<ol>
+<li><b>Autoconhecimento do próprio corpo</b> — entender o que está acontecendo fisicamente durante a puberdade reduz ansiedade e mal-entendidos sobre mudanças que são completamente normais e esperadas.</li>
+<li><b>Saúde e prevenção</b> — reconhecer estruturas e seus papéis é a base para entender temas de saúde (por exemplo, por que a higiene íntima importa, o que é uma infecção, o que é um exame preventivo) que serão aprofundados em outras etapas escolares.</li>
+<li><b>Base para a genética</b> — os gametas são o elo entre uma geração e a próxima; entender como eles são formados prepara terreno para entender hereditariedade, que será estudada em profundidade mais adiante.</li>
+<li><b>Letramento científico</b> — este é um dos temas mais cercados de desinformação, tabu e vergonha na sociedade. Conhecimento técnico e preciso é a ferramenta mais eficaz contra mitos.</li>
+</ol>
+
+<h3 class="section-h">1.5 — Mapa geral do que vamos estudar</h3>
+<p>Para você não se perder no meio do caminho, aqui está o mapa completo da jornada que este material percorre, capítulo a capítulo:</p>
+<table>
+<tr><th>Bloco</th><th>Capítulos</th><th>O que você vai aprender</th></tr>
+<tr><td>Fundamentos</td><td>2 e 3</td><td>História da ciência sobre o tema e conceitos-base (células, hormônios, gametas) necessários para tudo que vem depois</td></tr>
+<tr><td>Puberdade</td><td>4</td><td>Como o cérebro "liga" o sistema reprodutor</td></tr>
+<tr><td>Masculino</td><td>5 e 6</td><td>Cada órgão do sistema genital masculino e como o espermatozoide é produzido</td></tr>
+<tr><td>Feminino</td><td>7, 8 e 9</td><td>Cada órgão do sistema genital feminino, os hormônios femininos e o ciclo menstrual completo</td></tr>
+<tr><td>Reprodução</td><td>10 e 11</td><td>Como ocorre a fecundação e como se desenvolve uma gestação até o parto</td></tr>
+<tr><td>Consolidação</td><td>12 a 19</td><td>Comparações, erros comuns, curiosidades, mnemônicos, exercícios e revisão</td></tr>
+</table>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 1</h4>
+<ul>
+<li>Um <b>sistema</b> é um conjunto de órgãos que cooperam para uma função que nenhum órgão sozinho conseguiria realizar.</li>
+<li>O <b>sistema reprodutor</b> existe em duas versões complementares — masculina e feminina — e cada uma produz um tipo de <b>gameta</b> (espermatozoide ou óvulo).</li>
+<li>Diferente dos outros sistemas, o reprodutor não mantém o indivíduo vivo: ele garante a continuidade da espécie, por isso só é ativado na puberdade.</li>
+<li>Estudar esse sistema tem valor de autoconhecimento, saúde, base genética e combate à desinformação.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap2">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 02</span><h2>Contexto histórico: como a humanidade descobriu como o corpo se reproduz</h2></div>
+<p class="chapter-dek">A ciência que hoje parece óbvia levou milênios para ser construída — e entender esse caminho ajuda a entender por que certos termos e ideias antigas ainda causam confusão.</p>
+
+<h3 class="section-h">2.1 — Explicações antigas: quando não existia microscópio</h3>
+<p>Por milhares de anos, os seres humanos observaram que filhos se pareciam com os pais, mas não tinham nenhuma forma de ver células, óvulos ou espermatozoides — a tecnologia simplesmente não existia. Sem essa capacidade de observação, surgiram teorias que hoje sabemos estarem erradas, mas que faziam sentido com as ferramentas da época.</p>
+<ul>
+<li><b>Grécia Antiga (século IV a.C.) — Aristóteles</b> propôs que o homem fornecia a "forma" (o que hoje chamaríamos de informação, plano de construção) através do sêmen, enquanto a mulher fornecia apenas a "matéria" (substância bruta, passiva), através do sangue menstrual. Essa ideia — de que o papel feminino era passivo — influenciou a medicina ocidental por quase 2000 anos, e é historicamente incorreta: sabemos hoje que ambos os gametas contribuem ativamente com informação genética.</li>
+<li><b>Teoria do "pré-formismo" (séculos XVII e XVIII)</b>: com a invenção do microscópio, alguns cientistas achavam ver um "homúnculo" — um ser humano em miniatura já completamente formado — dentro do espermatozoide ou do óvulo, que apenas "cresceria" durante a gestação. Essa ideia parece estranha hoje, mas mostra como é fácil interpretar mal uma observação nova sem o contexto teórico correto.</li>
+</ul>
+
+<div class="callout-warn"><span class="tag">Por que isso importa</span>Entender que essas teorias existiram — e foram substituídas — é uma lição sobre como a ciência funciona: ela se corrige com o tempo, conforme surgem novas ferramentas de observação e novos experimentos. Isso é uma força da ciência, não uma fraqueza.</div>
+
+<h3 class="section-h">2.2 — A revolução do microscópio</h3>
+<p>O ponto de virada aconteceu no século XVII, com o desenvolvimento de microscópios cada vez melhores.</p>
+<ul>
+<li><b>1677</b> — O cientista neerlandês <b>Antonie van Leeuwenhoek</b>, usando um microscópio construído por ele mesmo, foi um dos primeiros a observar e descrever espermatozoides ao microscópio, chamando-os inicialmente de "animálculos" (pequenos animais), pois pensava que fossem organismos independentes.</li>
+<li><b>1827</b> — O biólogo estoniano-alemão <b>Karl Ernst von Baer</b> foi o primeiro a observar diretamente o óvulo de um mamífero (em um cão), confirmando que a fêmea também contribuía com uma célula sexual real e visível, e não apenas com "matéria passiva".</li>
+<li><b>1876</b> — O biólogo alemão <b>Oscar Hertwig</b> observou, ao microscópio, o momento exato em que um espermatozoide penetra um óvulo de ouriço-do-mar e os dois núcleos se fundem — a primeira observação direta do processo de <b>fecundação</b> em ação.</li>
+</ul>
+
+<h3 class="section-h">2.3 — A descoberta dos hormônios</h3>
+<p>Entender que existiam mensageiros químicos controlando o corpo é relativamente recente na história da ciência.</p>
+<ul>
+<li><b>1849</b> — O fisiologista alemão <b>Arnold Berthold</b> fez um experimento clássico: removeu os testículos de galos jovens e observou que eles não desenvolviam as características típicas de um galo adulto (crista grande, comportamento territorial). Quando reimplantava os testículos em outro local do corpo do mesmo animal, essas características voltavam a se desenvolver — provando que os testículos liberavam alguma substância que viajava pelo sangue e causava essas mudanças, mesmo sem estarem conectados por nervos ao local original.</li>
+<li><b>1905</b> — O termo <b>"hormônio"</b> foi proposto pelo fisiologista britânico <b>Ernest Starling</b>, vindo da palavra grega <i>hormao</i>, que significa "eu excito" ou "eu ponho em movimento" — um nome apropriado, já que hormônios são mensageiros que "colocam em movimento" mudanças em outras partes do corpo.</li>
+<li><b>Décadas de 1920 a 1930</b> — testosterona, estrogênio e progesterona foram isolados quimicamente e tiveram sua estrutura identificada, permitindo, décadas depois, sua produção sintética para uso médico (por exemplo, em tratamentos hormonais e em métodos contraceptivos).</li>
+</ul>
+
+<h3 class="section-h">2.4 — Da ciência básica à saúde reprodutiva moderna</h3>
+<p>No século XX, o conhecimento acumulado sobre hormônios e ciclo reprodutivo permitiu avanços que impactam diretamente a vida de bilhões de pessoas até hoje:</p>
+<ul>
+<li><b>Década de 1950</b> — desenvolvimento da pílula anticoncepcional, baseada no controle hormonal do ciclo menstrual.</li>
+<li><b>1978</b> — nascimento de <b>Louise Brown</b>, no Reino Unido, o primeiro ser humano concebido por <b>fertilização in vitro</b> (união do óvulo e do espermatozoide fora do corpo, em laboratório, com posterior implantação no útero) — um marco para o tratamento da infertilidade.</li>
+<li><b>Presente</b> — a medicina reprodutiva continua avançando em áreas como preservação de fertilidade, diagnóstico pré-natal e tratamento de distúrbios hormonais.</li>
+</ul>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 2</h4>
+<ul>
+<li>Antes do microscópio, teorias antigas (como as de Aristóteles) atribuíam papel passivo à mulher na reprodução — hoje sabemos que isso está errado.</li>
+<li>O microscópio (séculos XVII a XIX) permitiu observar diretamente espermatozoides, óvulos e o próprio momento da fecundação.</li>
+<li>O conceito de <b>hormônio</b> só foi formalizado em 1905, após experimentos que provaram a existência de mensageiros químicos no sangue.</li>
+<li>O conhecimento acumulado permitiu avanços modernos como a pílula anticoncepcional e a fertilização in vitro.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap3">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 03</span><h2>Fundamentos necessários</h2></div>
+<p class="chapter-dek">Antes de entrar nos órgãos genitais propriamente ditos, precisamos garantir que três ideias-base estejam absolutamente claras: célula e DNA, o que é um gameta, e o que é um hormônio e uma glândula. Sem essa base, o resto do curso ficaria cheio de "buracos".</p>
+
+<h3 class="section-h">3.1 — Célula e DNA (o mínimo necessário)</h3>
+<div class="definition"><b class="term">Célula:</b> a menor unidade estrutural e funcional de um ser vivo. O corpo humano é formado por trilhões de células diferentes, todas elas contendo, em seu núcleo, uma cópia do material genético do indivíduo.</div>
+<div class="definition"><b class="term">DNA (ácido desoxirribonucleico):</b> a molécula que contém as instruções — o "manual de instruções" — para construir e manter um organismo. Está organizado em estruturas chamadas <b>cromossomos</b>.</div>
+<p>Um detalhe crucial para entender reprodução: <b>a maioria das células do corpo humano tem 46 cromossomos</b> (23 pares). Essas células são chamadas de <b>diploides</b>. Os gametas são a grande exceção do corpo — eles têm apenas 23 cromossomos (metade), e por isso são chamados de <b>haploides</b>.</p>
+<div class="analogy"><span class="tag">Analogia</span>Pense no DNA como uma receita de bolo em dois volumes idênticos (um par). Uma célula comum do corpo guarda os dois volumes completos. Um gameta guarda só metade de cada par — como se alguém rasgasse ao meio cada par de páginas e entregasse só uma metade de cada. Quando um gameta masculino (com sua metade) se junta a um gameta feminino (com a outra metade), a receita completa é reconstituída — só que agora é uma combinação nova, única, que nunca existiu antes.</div>
+<p>Isso explica, de forma direta, por que um filho se parece com o pai e com a mãe ao mesmo tempo, mas não é idêntico a nenhum dos dois: metade dos seus cromossomos vieram do espermatozoide (do pai biológico) e metade vieram do óvulo (da mãe biológica).</p>
+
+<h3 class="section-h">3.2 — O que é, exatamente, um gameta</h3>
+<div class="definition"><b class="term">Gameta:</b> célula sexual haploide (23 cromossomos), especializada exclusivamente na função reprodutiva, produzida pelas gônadas.</div>
+<div class="definition"><b class="term">Gônadas:</b> nome geral dado aos órgãos que produzem gametas e também produzem hormônios sexuais. No organismo masculino, as gônadas são os <b>testículos</b>. No organismo feminino, as gônadas são os <b>ovários</b>.</div>
+<p>Note que essa definição já revela algo muito importante que vamos usar em todos os capítulos seguintes: <b>as gônadas têm duas funções, não uma só</b> — (1) produzir gametas e (2) produzir hormônios sexuais. Muitos estudantes pensam que testículos "só fazem espermatozoides" e ovários "só liberam óvulos", mas isso é incompleto: eles também funcionam como <b>glândulas</b>, produzindo substâncias químicas (hormônios) que circulam pelo sangue e afetam o corpo inteiro.</p>
+
+<h3 class="section-h">3.3 — O que é um hormônio e o que é uma glândula</h3>
+<div class="definition"><b class="term">Glândula:</b> órgão especializado em produzir e liberar substâncias específicas. Existem dois tipos principais: <b>glândulas exócrinas</b>, que liberam sua substância através de um duto/canal para fora do corpo ou para uma cavidade (por exemplo, glândulas salivares, que liberam saliva na boca), e <b>glândulas endócrinas</b>, que liberam sua substância diretamente na corrente sanguínea, sem duto. Testículos e ovários funcionam, entre outras coisas, como glândulas endócrinas.</div>
+<div class="definition"><b class="term">Hormônio:</b> substância química produzida por uma glândula endócrina, liberada no sangue, que viaja até células ou órgãos distantes ("órgãos-alvo") e altera o funcionamento deles. Um hormônio funciona como uma chave que só encaixa em fechaduras específicas: cada hormônio só afeta as células que têm o "receptor" correto para reconhecê-lo.</div>
+<div class="analogy"><span class="tag">Analogia</span>Pense em um hormônio como uma carta enviada pelo correio. A glândula é o remetente que escreve e posta a carta (libera o hormônio no sangue). O sangue é o sistema de entregas, que leva a carta para todos os endereços do corpo. Mas só o destinatário certo (a célula com o receptor correspondente) consegue abrir e ler a carta — as outras células recebem a "carta" passando pelo sangue, mas não conseguem "abri-la", então não são afetadas.</div>
+
+<h3 class="section-h">3.4 — Sexo biológico: como ele é determinado</h3>
+<p>O sexo biológico de um indivíduo é determinado no momento da fecundação, pela combinação dos cromossomos sexuais vindos do óvulo e do espermatozoide.</p>
+<ul>
+<li>O óvulo sempre carrega um cromossomo sexual do tipo <b>X</b>.</li>
+<li>O espermatozoide pode carregar um cromossomo <b>X</b> ou um cromossomo <b>Y</b> — por isso, é o gameta masculino que "define", geneticamente, o sexo biológico do futuro bebê.</li>
+<li>Combinação <b>XX</b> → desenvolvimento tipicamente associado ao sistema genital feminino.</li>
+<li>Combinação <b>XY</b> → desenvolvimento tipicamente associado ao sistema genital masculino.</li>
+</ul>
+<p>Esses cromossomos orientam, ainda durante a fase de embrião, a formação das gônadas (testículos ou ovários), que por sua vez começam a produzir os hormônios responsáveis por guiar a formação das demais estruturas genitais — um processo que se aprofunda muito mais na puberdade, como veremos no próximo capítulo.</p>
+
+<h3 class="section-h">3.5 — Vocabulário-base que vamos usar o tempo todo</h3>
+<table>
+<tr><th>Termo</th><th>Definição rápida</th></tr>
+<tr><td>Diploide</td><td>Célula com o número completo de cromossomos (46, em pares) — a maioria das células do corpo</td></tr>
+<tr><td>Haploide</td><td>Célula com metade dos cromossomos (23) — só os gametas</td></tr>
+<tr><td>Gônada</td><td>Órgão que produz gametas e hormônios sexuais (testículo ou ovário)</td></tr>
+<tr><td>Gameta</td><td>Célula sexual haploide (espermatozoide ou óvulo)</td></tr>
+<tr><td>Glândula endócrina</td><td>Órgão que libera substâncias direto no sangue, sem duto</td></tr>
+<tr><td>Hormônio</td><td>Mensageiro químico liberado no sangue por uma glândula</td></tr>
+<tr><td>Zigoto</td><td>Célula formada pela união do óvulo com o espermatozoide (veremos em detalhe no Cap. 10)</td></tr>
+</table>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 3</h4>
+<ul>
+<li>Células comuns são <b>diploides</b> (46 cromossomos); gametas são <b>haploides</b> (23 cromossomos).</li>
+<li><b>Gônadas</b> (testículos e ovários) têm função dupla: produzem gametas <b>e</b> produzem hormônios — funcionam também como glândulas endócrinas.</li>
+<li>Um <b>hormônio</b> é liberado no sangue por uma glândula e só afeta células que possuem o receptor correspondente.</li>
+<li>O sexo biológico é definido na fecundação pela combinação dos cromossomos sexuais: XX ou XY, sendo o espermatozoide (X ou Y) quem determina essa combinação.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap4">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 04</span><h2>Puberdade e o eixo hormonal central</h2></div>
+<p class="chapter-dek">Antes de estudar os órgãos genitais em si, é essencial entender quem "dá a ordem" para eles começarem a funcionar. Essa ordem não vem do próprio órgão genital — ela vem do cérebro.</p>
+
+<h3 class="section-h">4.1 — Definindo puberdade com precisão</h3>
+<div class="definition"><b class="term">Puberdade:</b> período de transição do corpo entre a infância e a vida adulta, caracterizado pelo amadurecimento dos sistemas genitais e pelo surgimento da capacidade reprodutiva, junto com mudanças físicas, emocionais e comportamentais.</div>
+<p>Repare que a definição não diz "certa idade fixa". Isso é proposital: a puberdade não começa no mesmo dia para todo mundo. Ela costuma iniciar, em média, <b>entre 9 e 14 anos</b>, mas o intervalo considerado normal é mais amplo, e varia por fatores genéticos, nutricionais e de saúde geral. Não existe "certo" ou "errado" dentro dessa faixa — existe variação biológica normal.</p>
+
+<h3 class="section-h">4.2 — O eixo hipotálamo–hipófise–gônadas: quem manda em quem</h3>
+<p>Esta é, sem exagero, a informação mais importante deste capítulo, porque ela explica <b>a causa raiz</b> de praticamente tudo que vamos estudar depois. Existe uma cadeia de comando hormonal, com três níveis:</p>
+<div class="definition"><b class="term">Hipotálamo:</b> pequena região na base do cérebro que funciona como o "centro de comando" do sistema hormonal do corpo. Ele monitora o corpo e decide quando é hora de iniciar certos processos, incluindo a puberdade.</div>
+<div class="definition"><b class="term">Hipófise (ou pituitária):</b> glândula do tamanho aproximado de uma ervilha, também localizada na base do cérebro, logo abaixo do hipotálamo. Funciona como o "gerente intermediário": recebe ordens do hipotálamo e, em resposta, libera seus próprios hormônios que vão comandar diretamente as gônadas.</div>
+<p>A cadeia de comando funciona assim, passo a passo:</p>
+<ol>
+<li>Ao se aproximar da puberdade, o <b>hipotálamo</b> começa a liberar um hormônio chamado GnRH (hormônio liberador de gonadotrofinas) em pulsos regulares.</li>
+<li>O GnRH estimula a <b>hipófise</b> a liberar dois hormônios chamados <b>gonadotrofinas</b>: o <b>FSH</b> (hormônio folículo-estimulante) e o <b>LH</b> (hormônio luteinizante).</li>
+<li>FSH e LH viajam pelo sangue até as <b>gônadas</b> (testículos ou ovários) e as estimulam a amadurecer e a produzir os hormônios sexuais — testosterona nos testículos; estrogênio e progesterona nos ovários.</li>
+<li>Esses hormônios sexuais é que, finalmente, causam as transformações físicas visíveis da puberdade em todo o corpo.</li>
+</ol>
+
+<div class="diagram-wrap" id="axisDiagramWrap">
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:720px;height:auto;font-family:'Quicksand',sans-serif;">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ff6f5e"/>
+    </marker>
+  </defs>
+  <rect x="20" y="20" width="150" height="80" rx="6" fill="#0c9488"/>
+  <text x="95" y="52" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">Hipotálamo</text>
+  <text x="95" y="72" fill="#bfe3da" font-size="11" text-anchor="middle">libera GnRH</text>
+
+  <line x1="170" y1="60" x2="290" y2="60" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="295" y="20" width="150" height="80" rx="6" fill="#0ecfb4"/>
+  <text x="370" y="46" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">Hipófise</text>
+  <text x="370" y="66" fill="#d8f0ea" font-size="11" text-anchor="middle">libera FSH e LH</text>
+  <text x="370" y="82" fill="#d8f0ea" font-size="11" text-anchor="middle">(gonadotrofinas)</text>
+
+  <line x1="445" y1="60" x2="565" y2="60" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="570" y="10" width="170" height="45" rx="6" fill="#5b8dff"/>
+  <text x="655" y="37" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">Testículos → testosterona</text>
+  <rect x="570" y="65" width="170" height="45" rx="6" fill="#ff5da2"/>
+  <text x="655" y="92" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">Ovários → estrogênio/progesterona</text>
+
+  <line x1="655" y1="115" x2="655" y2="150" stroke="#e0940a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="500" y="155" width="240" height="55" rx="6" fill="#fff1cc" stroke="#e0940a"/>
+  <text x="620" y="178" fill="#8a6200" font-size="12.5" font-weight="600" text-anchor="middle">Características sexuais</text>
+  <text x="620" y="196" fill="#8a6200" font-size="12.5" font-weight="600" text-anchor="middle">primárias e secundárias</text>
+
+  <path d="M 655 210 C 500 260, 250 260, 95 105" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="330" y="270" fill="#5c5c5c" font-size="11.5" text-anchor="middle" font-style="italic">retroalimentação negativa: hormônios sexuais "avisam" o hipotálamo para regular a produção</text>
+</svg>
+<div class="diagram-cap">Figura 4.1 — O eixo hipotálamo–hipófise–gônadas. As setas coral mostram a ordem de comando "descendo"; a seta tracejada mostra a retroalimentação regulando o sistema.</div>
+</div>
+
+<div class="analogy"><span class="tag">Analogia</span>Pense numa empresa com três níveis hierárquicos. O <b>hipotálamo</b> é a diretoria, que decide a estratégia geral ("é hora de crescer"). A <b>hipófise</b> é a gerência, que recebe essa diretriz e distribui ordens de trabalho específicas (FSH e LH) para os departamentos. As <b>gônadas</b> são os departamentos operacionais, que executam o trabalho de verdade — produzindo gametas e hormônios — e também mandam relatórios de volta para a diretoria (retroalimentação), para que ela saiba se deve manter, aumentar ou reduzir as ordens.</div>
+
+<div class="definition"><b class="term">Retroalimentação (ou feedback) negativa:</b> mecanismo de autorregulação em que o produto final de um processo (aqui, os hormônios sexuais) "avisa" o início da cadeia (o hipotálamo) sobre o próprio nível de atividade, permitindo ajustes automáticos. Quando os hormônios sexuais estão em nível adequado, esse sinal reduz a liberação de GnRH; quando estão baixos, o sinal de frenagem diminui e a liberação de GnRH aumenta. É o mesmo princípio de um termostato de ar-condicionado, que desliga o resfriamento quando a temperatura desejada é atingida.</div>
+
+<h3 class="section-h">4.3 — Características sexuais primárias × secundárias</h3>
+<p>Esses dois termos aparecem constantemente em provas e livros didáticos, e é comum haver confusão entre eles. Vamos separar com precisão:</p>
+<div class="concept">
+<span class="tag">Conceito-chave</span>
+<p><b>Características sexuais primárias</b> são as estruturas dos próprios órgãos genitais — os órgãos que já existem desde a fase de embrião (formados a partir dos cromossomos XX ou XY) e que amadurecem, mas não "aparecem do nada" na puberdade. Exemplos: pênis, testículos, bolsa escrotal, ovários, útero, vagina.</p>
+<p><b>Características sexuais secundárias</b> são as transformações corporais visíveis que surgem <b>na puberdade</b>, causadas pelos hormônios sexuais, mas que não são, elas mesmas, órgãos genitais. Exemplos no organismo masculino: crescimento de pelos faciais, engrossamento da voz, aumento de massa muscular. Exemplos no organismo feminino: crescimento das mamas, alargamento do quadril.</p>
+</div>
+<table>
+<tr><th>Aspecto</th><th>Características primárias</th><th>Características secundárias</th></tr>
+<tr><td>O que são</td><td>Os próprios órgãos genitais</td><td>Mudanças corporais fora dos órgãos genitais</td></tr>
+<tr><td>Quando se formam</td><td>Já na fase de embrião/feto</td><td>Só na puberdade</td></tr>
+<tr><td>Exemplo masculino</td><td>Pênis, testículos</td><td>Voz mais grave, pelos faciais</td></tr>
+<tr><td>Exemplo feminino</td><td>Ovários, útero, vagina</td><td>Crescimento das mamas, alargamento da pelve</td></tr>
+</table>
+
+<h3 class="section-h">4.4 — Testosterona, estrogênio e progesterona: visão panorâmica</h3>
+<p>Estes três hormônios serão detalhados profundamente nos Capítulos 6 e 8, mas é importante já ter um mapa geral deles agora:</p>
+<table>
+<tr><th>Hormônio</th><th>Produzido principalmente em</th><th>Papel central</th></tr>
+<tr><td>Testosterona</td><td>Testículos</td><td>Principal hormônio sexual masculino; impulsiona características primárias e secundárias masculinas</td></tr>
+<tr><td>Estrogênio</td><td>Ovários</td><td>Principal hormônio ligado ao desenvolvimento das características sexuais femininas e à regulação do ciclo menstrual</td></tr>
+<tr><td>Progesterona</td><td>Ovários (corpo lúteo)</td><td>Prepara e mantém o endométrio para uma possível gestação</td></tr>
+</table>
+<div class="callout-warn"><span class="tag">Erro comum</span>Não é correto dizer que "testosterona é hormônio de homem" e "estrogênio é hormônio de mulher" como se fossem exclusivos. Na realidade, <b>ambos os hormônios existem, em quantidades diferentes, nos dois organismos</b> — testículos produzem uma pequena quantidade de estrogênio, e ovários produzem uma pequena quantidade de testosterona. O que muda é a <b>proporção dominante</b>, que é o que direciona o desenvolvimento das características sexuais em uma ou outra direção.</div>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 4</h4>
+<ul>
+<li>A puberdade é comandada por uma cadeia hormonal: <b>hipotálamo → hipófise (FSH e LH) → gônadas → hormônios sexuais → transformações corporais</b>.</li>
+<li>Esse sistema se autorregula por <b>retroalimentação negativa</b>, como um termostato.</li>
+<li><b>Características primárias</b> são os próprios órgãos genitais (já existem desde o embrião); <b>secundárias</b> são mudanças corporais que só surgem na puberdade.</li>
+<li>Testosterona, estrogênio e progesterona existem, em proporções diferentes, nos dois organismos — nenhum deles é "exclusivo" de um sexo.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap5">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 05</span><span class="badge">Sistema masculino</span><h2>Anatomia do sistema genital masculino</h2></div>
+<p class="chapter-dek">Estrutura por estrutura, do exterior ao interior, explicando o que é cada uma, onde fica, e para que serve — sem pular nenhum órgão.</p>
+
+<h3 class="section-h">5.1 — Visão geral: as três funções do sistema</h3>
+<div class="concept male">
+<span class="tag">Conceito-chave</span>
+<p>O sistema genital masculino é formado por um conjunto de estruturas responsáveis por três funções coordenadas: <b>(1) produção</b> dos espermatozoides, <b>(2) armazenamento e amadurecimento</b> deles, e <b>(3) liberação</b> para o meio externo. Entre essas estruturas estão: pênis, uretra, testículos, bolsa escrotal (escroto), epidídimo, ductos deferentes e as glândulas acessórias — próstata, glândulas seminais e glândulas bulbouretrais.</p>
+</div>
+<p>Uma boa forma de estudar esse sistema é seguir o <b>trajeto que o espermatozoide percorre</b>, do local onde é produzido até sair do corpo. Vamos montar esse trajeto peça por peça.</p>
+
+<h3 class="section-h">5.2 — Testículos: a fábrica e a glândula</h3>
+<div class="definition"><b class="term">Testículos:</b> par de órgãos de formato arredondado (ovalado), localizados dentro da bolsa escrotal, responsáveis por duas funções: produzir espermatozoides e produzir hormônios sexuais masculinos, principalmente a testosterona.</div>
+<p>No interior de cada testículo existem estruturas microscópicas enoveladas chamadas <b>túbulos seminíferos</b> — pequenos canais extremamente longos (se esticados, cada testículo tem cerca de várias dezenas de metros de túbulos!) e enrolados sobre si mesmos, onde os espermatozoides são efetivamente formados. Vamos estudar esse processo em detalhe no Capítulo 6.</p>
+
+<h3 class="section-h">5.3 — Bolsa escrotal (escroto): por que os testículos ficam "do lado de fora"</h3>
+<div class="definition"><b class="term">Bolsa escrotal (ou escroto):</b> estrutura de pele e músculo que envolve e protege os testículos, localizada fora da cavidade abdominal, entre as pernas.</div>
+<p>Uma pergunta muito comum é: por que os testículos ficam fora do corpo, em vez de protegidos dentro do abdômen, como a maioria dos outros órgãos? A resposta tem base fisiológica direta:</p>
+<div class="concept male"><span class="tag">Por que funciona assim</span>A produção de espermatozoides exige uma temperatura ligeiramente <b>menor</b> que a temperatura interna do corpo (cerca de 2 a 4°C mais fria). Se os testículos ficassem dentro do abdômen, a temperatura corporal normal (em torno de 36,5°C) prejudicaria a produção de espermatozoides. Por isso, a bolsa escrotal fica posicionada externamente, e seu músculo (o músculo cremaster) consegue aproximar ou afastar os testículos do corpo conforme a temperatura ambiente, ajudando a manter a temperatura ideal — se está frio, os testículos se aproximam do corpo para se aquecer; se está quente, se afastam para esfriar.</div>
+
+<h3 class="section-h">5.4 — Epidídimo: a "escola de natação"</h3>
+<div class="definition"><b class="term">Epidídimo:</b> estrutura em formato de bolsa tubular longa e enovelada, conectada a cada testículo, onde os espermatozoides recém-formados amadurecem e desenvolvem capacidade de locomoção (motilidade).</div>
+<div class="analogy"><span class="tag">Analogia</span>Se o túbulo seminífero é a "linha de montagem" que fabrica a peça bruta (o espermatozoide ainda imaturo), o epidídimo é a "escola de treinamento" — é lá que essa célula, que sai da linha de montagem incapaz de se mover sozinha, aprende a nadar e se torna funcional.</div>
+
+<h3 class="section-h">5.5 — Ductos (dutos) deferentes: a via expressa</h3>
+<div class="definition"><b class="term">Ductos deferentes (ou dutos deferentes):</b> par de tubos musculares que conduzem os espermatozoides já maduros, vindos do epidídimo, em direção à uretra, passando por dentro da cavidade abdominal.</div>
+<p>Esses ductos são o alvo do procedimento cirúrgico chamado <b>vasectomia</b>, que vamos discutir com mais detalhe no Capítulo 12 (comparações) e no capítulo de exercícios — a vasectomia interrompe esse canal, impedindo que os espermatozoides cheguem à uretra, sem afetar a produção de testosterona (já que os testículos continuam funcionando normalmente como glândula).</p>
+
+<h3 class="section-h">5.6 — As glândulas acessórias: quem forma o sêmen</h3>
+<p>Um erro extremamente comum é achar que o "líquido ejaculado" é feito só de espermatozoides. Na realidade, os espermatozoides representam uma fração pequena do volume total — a maior parte do líquido vem de três glândulas acessórias diferentes.</p>
+<div class="definition"><b class="term">Próstata:</b> glândula localizada logo abaixo da bexiga urinária, envolvendo parte da uretra, que produz um líquido esbranquiçado e levemente alcalino que auxilia na mobilidade dos espermatozoides e ajuda a neutralizar a acidez natural da vagina.</div>
+<div class="definition"><b class="term">Glândulas seminais (ou vesículas seminais):</b> par de glândulas que produzem um fluido nutritivo e viscoso — rico em frutose (um açúcar que serve de fonte de energia) — que ajuda na movimentação dos espermatozoides. Esse fluido corresponde à maior parte do volume do sêmen.</div>
+<div class="definition"><b class="term">Glândulas bulbouretrais (ou glândulas de Cowper):</b> par de pequenas glândulas situadas perto da próstata, que liberam, antes da ejaculação, um líquido lubrificante que também neutraliza resíduos ácidos da urina no interior da uretra, preparando o canal para a passagem do sêmen.</div>
+<div class="definition"><b class="term">Sêmen:</b> o líquido efetivamente liberado na ejaculação, formado pela união dos espermatozoides com os fluidos produzidos pelas três glândulas acessórias (próstata, glândulas seminais e glândulas bulbouretrais).</div>
+
+<h3 class="section-h">5.7 — Uretra e pênis: a via de saída comum</h3>
+<div class="definition"><b class="term">Uretra:</b> canal que atravessa o pênis e serve para duas funções em momentos diferentes: conduzir a urina para fora do corpo (micção) e conduzir o sêmen durante a ejaculação. Um mecanismo automático do corpo impede que os dois fluidos passem ao mesmo tempo.</div>
+<div class="definition"><b class="term">Pênis:</b> órgão genital externo, formado por tecido erétil (capaz de se encher de sangue e enrijecer) e que envolve a uretra em toda a sua extensão. Sua extremidade é chamada de <b>glande</b>, região com alta sensibilidade e coberta, na condição não circuncidada, por uma dobra de pele chamada prepúcio.</div>
+
+<h3 class="section-h">5.8 — Resumo visual do trajeto do espermatozoide</h3>
+<div class="diagram-wrap">
+<svg viewBox="0 0 740 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:720px;height:auto;">
+  <g font-family="Quicksand, sans-serif" font-size="12.5" font-weight="700">
+  <rect x="10" y="45" width="100" height="50" rx="6" fill="#5b8dff"/><text x="60" y="75" fill="#fff" text-anchor="middle">Testículo</text>
+  <line x1="110" y1="70" x2="145" y2="70" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="150" y="45" width="100" height="50" rx="6" fill="#3a6485"/><text x="200" y="75" fill="#fff" text-anchor="middle">Epidídimo</text>
+  <line x1="250" y1="70" x2="285" y2="70" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="290" y="45" width="120" height="50" rx="6" fill="#41708f"/><text x="350" y="75" fill="#fff" text-anchor="middle">Ducto deferente</text>
+  <line x1="410" y1="70" x2="445" y2="70" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="450" y="10" width="140" height="45" rx="6" fill="#e0940a"/><text x="520" y="37" fill="#fff" text-anchor="middle">+ glândulas acessórias</text>
+  <line x1="520" y1="55" x2="520" y2="70" stroke="#e0940a" stroke-width="2"/>
+  <rect x="450" y="75" width="140" height="50" rx="6" fill="#0ecfb4"/><text x="520" y="105" fill="#fff" text-anchor="middle">Uretra</text>
+  <line x1="590" y1="100" x2="625" y2="100" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="630" y="75" width="100" height="50" rx="6" fill="#0c9488"/><text x="680" y="105" fill="#fff" text-anchor="middle">Exterior</text>
+  </g>
+</svg>
+<div class="diagram-cap">Figura 5.1 — Trajeto do espermatozoide, da produção até a saída do corpo, recebendo as secreções das glândulas acessórias no caminho.</div>
+</div>
+
+<h3 class="section-h">5.9 — Flashcards de revisão rápida</h3>
+<p style="font-size:14px;color:var(--ink-soft);">Clique em cada cartão para virar e ver a resposta.</p>
+<div class="flash-grid">
+<div class="flash" onclick="this.classList.toggle('flip')"><div class="flash-inner"><div class="flash-face flash-front">Onde os espermatozoides amadurecem e ganham mobilidade?<div class="flash-hint">clique</div></div><div class="flash-face flash-back">No epidídimo</div></div></div>
+<div class="flash" onclick="this.classList.toggle('flip')"><div class="flash-inner"><div class="flash-face flash-front">Por que os testículos ficam fora da cavidade abdominal?<div class="flash-hint">clique</div></div><div class="flash-face flash-back">Porque a espermatogênese exige temperatura levemente menor que a corporal</div></div></div>
+<div class="flash" onclick="this.classList.toggle('flip')"><div class="flash-inner"><div class="flash-face flash-front">Qual glândula fica logo abaixo da bexiga?<div class="flash-hint">clique</div></div><div class="flash-face flash-back">A próstata</div></div></div>
+<div class="flash" onclick="this.classList.toggle('flip')"><div class="flash-inner"><div class="flash-face flash-front">Qual estrutura a vasectomia interrompe?<div class="flash-hint">clique</div></div><div class="flash-face flash-back">Os ductos deferentes</div></div></div>
+</div>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 5</h4>
+<ul>
+<li>O trajeto do espermatozoide é: <b>testículo → epidídimo → ducto deferente → uretra → exterior</b>.</li>
+<li>Os <b>testículos</b> produzem espermatozoides (nos túbulos seminíferos) e testosterona; ficam na bolsa escrotal por exigência de temperatura.</li>
+<li>Três glândulas acessórias formam o líquido do <b>sêmen</b> junto com os espermatozoides: próstata, glândulas seminais e glândulas bulbouretrais.</li>
+<li>A <b>uretra</b> é um canal compartilhado entre urina e sêmen, nunca usado para os dois ao mesmo tempo.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap6">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 06</span><span class="badge">Sistema masculino</span><h2>Espermatogênese e a ação da testosterona</h2></div>
+<p class="chapter-dek">Como, exatamente, um espermatozoide é fabricado — e o que a testosterona faz em cada parte do corpo, não só nos órgãos genitais.</p>
+
+<h3 class="section-h">6.1 — Espermatogênese: o processo de fabricação</h3>
+<div class="definition"><b class="term">Espermatogênese:</b> processo contínuo de formação dos espermatozoides, que ocorre dentro dos túbulos seminíferos dos testículos, a partir de células precursoras que se dividem e se transformam progressivamente.</div>
+<p>Diferente do que muita gente imagina, o espermatozoide não "já existe pronto" — ele é o resultado final de uma sequência de divisões e transformações celulares. De forma simplificada (sem entrar nos nomes técnicos de cada fase celular, que serão vistos em maior profundidade no Ensino Médio):</p>
+<ol>
+<li>Células precursoras diploides (46 cromossomos), localizadas na parede dos túbulos seminíferos, passam por um processo especial de divisão celular chamado <b>meiose</b>, que reduz o número de cromossomos pela metade.</li>
+<li>O resultado são células haploides (23 cromossomos) ainda em formato arredondado, sem capacidade de locomoção.</li>
+<li>Essas células passam por uma transformação de formato — desenvolvem uma "cauda" (flagelo) usada para se mover e uma região de "cabeça" compacta contendo o material genético — tornando-se espermatozoides.</li>
+<li>Os espermatozoides seguem para o epidídimo, onde completam sua maturação e ganham motilidade real (capacidade de nadar de forma eficiente).</li>
+</ol>
+<div class="concept male"><span class="tag">Escala de tempo</span>O processo completo de espermatogênese, da célula precursora até o espermatozoide maduro, dura em torno de <b>64 a 72 dias</b> em humanos. É um processo contínuo: diferente da mulher (que nasce com todos os óvulos imaturos que jamais terá — ver Capítulo 8), o organismo masculino <b>produz novos espermatozoides continuamente</b>, do início da puberdade até idades avançadas, ainda que a quantidade e a qualidade tendam a diminuir com o envelhecimento.</div>
+
+<h3 class="section-h">6.2 — A ação completa da testosterona no corpo</h3>
+<p>Já vimos, no Capítulo 4, que a testosterona é o principal hormônio sexual masculino, produzido pelos testículos. Mas seu papel vai muito além dos órgãos genitais — vamos detalhar cada área de atuação.</p>
+<table>
+<tr><th>Órgão/sistema afetado</th><th>Efeito da testosterona</th></tr>
+<tr><td>Órgãos sexuais</td><td>Promove o crescimento do pênis e dos testículos; induz a produção de espermatozoides</td></tr>
+<tr><td>Músculos</td><td>Promove crescimento e manutenção da massa muscular, favorecendo força e resistência</td></tr>
+<tr><td>Ossos</td><td>Contribui para o aumento da densidade óssea, ajudando a prevenir osteoporose no futuro</td></tr>
+<tr><td>Pele</td><td>Provoca crescimento de pelos faciais e corporais</td></tr>
+<tr><td>Medula óssea</td><td>Participa da produção de células vermelhas do sangue (hemácias)</td></tr>
+<tr><td>Cérebro</td><td>Regula o humor; níveis muito baixos estão associados a fadiga e alterações de humor</td></tr>
+</table>
+<p>Um ponto importante, que costuma cair em provas: a testosterona <b>já começa a ser produzida ainda durante a gestação</b>, em pequenas quantidades — é ela que orienta a formação das <b>características sexuais primárias</b> (pênis, bolsa escrotal, testículos) ainda na fase fetal. Durante toda a infância, porém, a produção permanece em níveis muito baixos. É só com o início da puberdade — quando o hipotálamo e a hipófise "ligam" o sistema, como vimos no Capítulo 4 — que a testosterona passa a ser liberada em quantidade muito maior, desencadeando as características sexuais secundárias.</p>
+
+<h3 class="section-h">6.3 — Erros comuns sobre testosterona</h3>
+<div class="callout-warn"><span class="tag">Erro comum #1</span>"Mais testosterona = mais masculino, sempre." Na realidade, o corpo regula a testosterona dentro de faixas saudáveis por retroalimentação negativa (Capítulo 4). Excessos artificiais (por exemplo, uso indevido de anabolizantes) não são saudáveis e trazem riscos sérios, incluindo, paradoxalmente, redução da produção natural de espermatozoides.</div>
+<div class="callout-warn"><span class="tag">Erro comum #2</span>"Testosterona só afeta os órgãos sexuais." Como a tabela acima mostra, ela afeta músculos, ossos, pele, sangue e até o humor — é um hormônio de ação corporal ampla, não localizada.</div>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 6</h4>
+<ul>
+<li><b>Espermatogênese</b> é o processo contínuo de formação de espermatozoides nos túbulos seminíferos, durando cerca de 64 a 72 dias, e envolve a divisão celular chamada meiose, que reduz os cromossomos de 46 para 23.</li>
+<li>Diferente dos óvulos, novos espermatozoides são produzidos continuamente ao longo de toda a vida adulta.</li>
+<li>A testosterona age em múltiplos sistemas do corpo: órgãos sexuais, músculos, ossos, pele, medula óssea e cérebro — não apenas na genitália.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap7">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 07</span><span class="badge f">Sistema feminino</span><h2>Anatomia do sistema genital feminino</h2></div>
+<p class="chapter-dek">Assim como fizemos no sistema masculino, vamos percorrer estrutura por estrutura — órgãos externos e internos — explicando função e localização de cada uma.</p>
+
+<h3 class="section-h">7.1 — Visão geral: órgãos internos e externos</h3>
+<div class="concept female">
+<span class="tag">Conceito-chave</span>
+<p>O sistema genital feminino é formado por órgãos que atuam na produção dos gametas femininos (óvulos), na ocorrência da fecundação e no desenvolvimento do embrião, quando há gestação. Ele é dividido em <b>órgãos internos</b> (ovários, tubas uterinas, útero e vagina) e <b>órgãos externos</b>, que, juntos, são chamados de <b>vulva</b>.</p>
+</div>
+
+<h3 class="section-h">7.2 — A vulva: estruturas externas</h3>
+<div class="definition"><b class="term">Vulva:</b> nome que designa o conjunto de estruturas genitais externas femininas — não é sinônimo de vagina (um erro extremamente comum), e sim o "envelope" externo que contém e protege as aberturas internas.</div>
+<p>As estruturas que compõem a vulva incluem:</p>
+<ul>
+<li><b>Grandes lábios</b> — dobras externas de pele que protegem as demais estruturas da vulva.</li>
+<li><b>Pequenos lábios</b> — dobras internas, mais finas, que protegem diretamente as aberturas da uretra e da vagina.</li>
+<li><b>Clitóris</b> — órgão localizado na junção anterior dos pequenos lábios, relacionado à excitação feminina, com alta concentração de terminações nervosas sensitivas.</li>
+<li><b>Abertura da uretra</b> — por onde sai a urina (faz parte do sistema urinário, não do reprodutor, mas está localizada na região da vulva).</li>
+<li><b>Abertura da vagina</b> — entrada do canal vaginal.</li>
+</ul>
+
+<h3 class="section-h">7.3 — Vagina: o canal muscular</h3>
+<div class="definition"><b class="term">Vagina (ou canal vaginal):</b> canal muscular, elástico e revestido por mucosa, que conecta o colo do útero ao meio externo. Desempenha papéis no ato sexual, na menstruação (é o canal por onde o fluxo menstrual é eliminado) e no parto vaginal.</div>
+<p>A elasticidade da vagina é uma característica fisiológica notável: o mesmo canal que, em repouso, tem dimensões relativamente pequenas, é capaz de se distender significativamente durante o parto vaginal, para permitir a passagem do bebê — voltando, com o tempo, a dimensões próximas às originais.</p>
+
+<h3 class="section-h">7.4 — Útero: o órgão da gestação</h3>
+<div class="definition"><b class="term">Útero:</b> órgão oco, de paredes musculares espessas (musculatura lisa), localizado na região pélvica, entre a bexiga urinária e o reto. É no útero que ocorre a implantação do embrião e o desenvolvimento da gestação, quando há fecundação.</div>
+<div class="definition"><b class="term">Endométrio:</b> a mucosa que reveste internamente o útero. Sob ação hormonal, o endométrio se espessa mensalmente, preparando-se para receber um possível embrião. Se não ocorre fecundação, parte do endométrio descama e é eliminada na forma de menstruação (veremos este processo em detalhe no Capítulo 9).</div>
+<div class="definition"><b class="term">Colo do útero:</b> a porção inferior e mais estreita do útero, que se conecta com a vagina, funcionando como uma espécie de "porta" entre os dois órgãos.</div>
+
+<h3 class="section-h">7.5 — Tubas uterinas: onde a fecundação normalmente ocorre</h3>
+<div class="definition"><b class="term">Tubas uterinas (também chamadas trompas de Falópio):</b> par de canais finos e alongados, revestidos internamente por cílios (pequenas projeções móveis) e camadas musculares, que ligam os ovários ao útero. É dentro das tubas uterinas que geralmente ocorre a fecundação — o encontro entre o óvulo e o espermatozoide.</div>
+<p>O movimento dos cílios internos das tubas uterinas cria uma espécie de corrente que ajuda a conduzir o óvulo liberado pelo ovário em direção ao útero — um transporte que não é passivo, mas ativamente auxiliado por essa estrutura microscópica.</p>
+
+<h3 class="section-h">7.6 — Ovários: a dupla função, igual aos testículos</h3>
+<div class="definition"><b class="term">Ovários:</b> par de estruturas ovais, localizadas uma de cada lado do útero, responsáveis pela produção, maturação e liberação dos gametas femininos (óvulos), e também pela produção dos hormônios sexuais femininos — estrogênio e progesterona.</div>
+<p>Assim como os testículos, os ovários são <b>gônadas</b> (relembrando o Capítulo 3) — órgãos com função dupla de gameta e glândula. Vamos estudar em profundidade a maturação dos óvulos e a ação hormonal dos ovários no próximo capítulo.</p>
+
+<h3 class="section-h">7.7 — Mapa completo das estruturas</h3>
+<table>
+<tr><th>Estrutura</th><th>Interna/Externa</th><th>Função principal</th></tr>
+<tr><td>Ovários</td><td>Interna</td><td>Produzir óvulos e hormônios (estrogênio, progesterona)</td></tr>
+<tr><td>Tubas uterinas</td><td>Interna</td><td>Conduzir o óvulo e ser o local usual da fecundação</td></tr>
+<tr><td>Útero</td><td>Interna</td><td>Abrigar e nutrir o embrião/feto durante a gestação</td></tr>
+<tr><td>Colo do útero</td><td>Interna (transição)</td><td>Conectar útero e vagina</td></tr>
+<tr><td>Vagina</td><td>Interna (canal até o exterior)</td><td>Canal do ato sexual, menstruação e parto</td></tr>
+<tr><td>Vulva (grandes/pequenos lábios, clitóris)</td><td>Externa</td><td>Proteger as aberturas e participar da excitação</td></tr>
+</table>
+
+<h3 class="section-h">7.8 — Flashcards de revisão rápida</h3>
+<div class="flash-grid">
+<div class="flash" onclick="this.classList.toggle('flip')"><div class="flash-inner"><div class="flash-face flash-front">Onde ocorre normalmente a fecundação?<div class="flash-hint">clique</div></div><div class="flash-face flash-back">Nas tubas uterinas</div></div></div>
+<div class="flash" onclick="this.classList.toggle('flip')"><div class="flash-inner"><div class="flash-face flash-front">Qual é o nome do conjunto de órgãos genitais externos femininos?<div class="flash-hint">clique</div></div><div class="flash-face flash-back">Vulva</div></div></div>
+<div class="flash" onclick="this.classList.toggle('flip')"><div class="flash-inner"><div class="flash-face flash-front">Qual mucosa reveste o interior do útero e descama na menstruação?<div class="flash-hint">clique</div></div><div class="flash-face flash-back">O endométrio</div></div></div>
+<div class="flash" onclick="this.classList.toggle('flip')"><div class="flash-inner"><div class="flash-face flash-front">Quais órgãos são as gônadas femininas?<div class="flash-hint">clique</div></div><div class="flash-face flash-back">Os ovários</div></div></div>
+</div>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 7</h4>
+<ul>
+<li>A <b>vulva</b> é o conjunto de estruturas externas (grandes/pequenos lábios, clitóris, aberturas) — não é sinônimo de vagina.</li>
+<li>A <b>vagina</b> conecta o colo do útero ao exterior; o <b>útero</b> abriga a gestação e é revestido pelo <b>endométrio</b>.</li>
+<li>As <b>tubas uterinas</b> ligam ovários ao útero e são o local usual da fecundação.</li>
+<li>Os <b>ovários</b> são as gônadas femininas: produzem óvulos e os hormônios estrogênio e progesterona.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap8">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 08</span><span class="badge f">Sistema feminino</span><h2>Hormônios femininos e a reserva de óvulos</h2></div>
+<p class="chapter-dek">Uma diferença fundamental em relação ao sistema masculino: a mulher não produz novos óvulos ao longo da vida — ela nasce com todos que jamais terá. Vamos entender por que isso importa.</p>
+
+<h3 class="section-h">8.1 — A reserva folicular: uma diferença crucial em relação ao homem</h3>
+<div class="concept female">
+<span class="tag">Conceito-chave</span>
+<p>Diferente da espermatogênese (Capítulo 6), que é um processo contínuo ao longo de toda a vida adulta masculina, a formação dos óvulos imaturos ocorre <b>quase toda ainda durante a vida fetal</b>. Uma pessoa com sistema genital feminino já nasce com todos os óvulos imaturos que vai dispor ao longo da vida, guardados dentro de estruturas chamadas <b>folículos ovarianos</b>. Ao longo da vida fértil, estima-se que sejam liberados, por ovulação, cerca de <b>400 a 500 óvulos</b> — uma fração pequena do total de folículos existentes ao nascimento, que soma centenas de milhares.</p>
+</div>
+<div class="definition"><b class="term">Folículo ovariano:</b> estrutura presente nos ovários onde ficam armazenados os óvulos imaturos. Cada folículo contém um óvulo em desenvolvimento, cercado por células de suporte.</div>
+<p>Durante toda a infância, os ovários permanecem relativamente inativos, com níveis hormonais muito baixos — os folículos existem, mas não amadurecem. Isso muda com a chegada da puberdade (lembrando o eixo hormonal do Capítulo 4): a hipófise passa a liberar FSH e LH em quantidade crescente, o que estimula os ovários a intensificar a produção de estrogênio e progesterona, e a iniciar os ciclos de maturação folicular.</p>
+
+<h3 class="section-h">8.2 — Estrogênio: ação completa no corpo</h3>
+<div class="definition"><b class="term">Estrogênio:</b> hormônio sexual feminino, produzido principalmente pelos ovários, responsável por orientar o desenvolvimento das características sexuais primárias (ainda no período fetal) e secundárias (na puberdade, geralmente dos 8 aos 13 anos de idade).</div>
+<table>
+<tr><th>Órgão/sistema afetado</th><th>Efeito do estrogênio</th></tr>
+<tr><td>Órgãos sexuais</td><td>Estimula o crescimento das mamas; amadurece os óvulos; regula o ciclo menstrual; atua na amamentação</td></tr>
+<tr><td>Pele</td><td>Promove elasticidade, hidratação e espessamento da pele</td></tr>
+<tr><td>Ossos</td><td>Contribui para a manutenção da densidade óssea (prevenindo osteoporose); participa do alargamento dos quadris</td></tr>
+<tr><td>Sistema cardiovascular</td><td>Reduz o colesterol; ajuda a proteger contra doenças cardiovasculares</td></tr>
+<tr><td>Cérebro</td><td>Participa da regulação do humor, da memória e do sono</td></tr>
+<tr><td>Sistema excretor</td><td>Auxilia na proteção contra infecções do trato urinário</td></tr>
+</table>
+
+<h3 class="section-h">8.3 — Progesterona: o hormônio "pró-gestação"</h3>
+<div class="definition"><b class="term">Progesterona:</b> hormônio sexual feminino, produzido pelos ovários — principalmente por uma estrutura temporária chamada <b>corpo lúteo</b>, formada após a ovulação — cujo papel central é preparar e manter o endométrio adequado para uma possível gestação.</div>
+<p>Uma boa forma de memorizar o nome: <b>"pro-gestação-terona"</b> — o próprio nome do hormônio carrega a pista do seu papel biológico central. Diferente do estrogênio, que já atua desde o início do ciclo, a progesterona só começa a ser produzida em quantidade maior <b>após a ovulação</b>, quando o corpo já está se preparando para a possibilidade de uma gravidez.</p>
+<div class="analogy"><span class="tag">Analogia</span>Se o estrogênio é o hormônio que "constrói o quarto" (espessa o endométrio, prepara o ambiente), a progesterona é o hormônio que "deixa o quarto pronto e mobiliado, esperando hóspede" — ela torna o endométrio mais espesso e vascularizado (rico em vasos sanguíneos), criando condições ideais para a fixação de um embrião, caso a fecundação ocorra.</div>
+
+<h3 class="section-h">8.4 — Corpo lúteo: uma estrutura temporária e essencial</h3>
+<div class="definition"><b class="term">Corpo lúteo:</b> estrutura formada a partir do que resta do folículo ovariano depois que ele libera o óvulo maduro (ou seja, depois da ovulação). Tem a função de produzir progesterona e pequenas quantidades de estrogênio.</div>
+<p>O destino do corpo lúteo depende diretamente de um único fator — se ocorreu fecundação ou não — e esse é exatamente o gatilho que conecta este capítulo ao próximo, sobre o ciclo menstrual completo:</p>
+<ul>
+<li><b>Se não há fecundação:</b> o corpo lúteo se degenera após cerca de duas semanas, os níveis de progesterona caem bruscamente, e essa queda hormonal desencadeia a menstruação.</li>
+<li><b>Se há fecundação:</b> o corpo lúteo é mantido ativo (estimulado por um hormônio produzido pelo embrião, chamado HCG, que veremos no Capítulo 11), continuando a produzir progesterona para sustentar o início da gestação até que a placenta assuma essa função.</li>
+</ul>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 8</h4>
+<ul>
+<li>A pessoa com sistema genital feminino nasce com toda a sua reserva de <b>folículos ovarianos</b> — não há produção contínua de novos óvulos, ao contrário dos espermatozoides.</li>
+<li>O <b>estrogênio</b> age em múltiplos sistemas: órgãos sexuais, pele, ossos, sistema cardiovascular, cérebro e sistema excretor.</li>
+<li>A <b>progesterona</b> é produzida principalmente pelo <b>corpo lúteo</b>, após a ovulação, e prepara o endométrio para uma possível gestação.</li>
+<li>O destino do corpo lúteo (degenerar ou se manter ativo) depende de ter ocorrido fecundação — esse é o gatilho central do ciclo menstrual.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap9">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 09</span><span class="badge f">Sistema feminino</span><h2>O ciclo menstrual, fase por fase</h2></div>
+<p class="chapter-dek">O processo cíclico e mensal que integra tudo que vimos até aqui — FSH, LH, estrogênio, progesterona, folículo e corpo lúteo — em uma sequência coordenada e que se repete.</p>
+
+<h3 class="section-h">9.1 — Definindo o vocabulário do ciclo</h3>
+<div class="definition"><b class="term">Menarca:</b> a primeira menstruação, evento que marca o início da vida fértil, ocorrendo tipicamente entre 9 e 14 anos de idade.</div>
+<div class="definition"><b class="term">Menopausa:</b> a interrupção permanente da função reprodutiva feminina, marcada pela última menstruação, ocorrendo em média entre 45 e 55 anos.</div>
+<div class="definition"><b class="term">Ciclo menstrual:</b> processo natural, cíclico e recorrente (repete-se em intervalos regulares, em média a cada 25 a 30 dias) que envolve transformações hormonais e fisiológicas relacionadas à liberação de hormônios, à maturação de um óvulo, à preparação do útero e à menstruação.</div>
+<div class="definition"><b class="term">Menstruação:</b> eliminação, pelo canal vaginal, do sangue e do tecido do endométrio descamado, que ocorre quando não há fecundação. Dura, em média, de 3 a 7 dias.</div>
+
+<h3 class="section-h">9.2 — As quatro fases do ciclo, em ordem</h3>
+<p>É comum a confusão entre "fases do ciclo" (que são processos que se sucedem no tempo) e "eventos" isolados. Vamos organizar isso com clareza total, sempre contando o <b>dia 1</b> do ciclo como o primeiro dia da menstruação:</p>
+
+<h4 class="sub-h">Fase 1 — Fase folicular (aproximadamente dias 1 a 13)</h4>
+<p>Inicia-se no primeiro dia da menstruação e se estende até a ovulação. Nessa fase, um folículo ovariano se desenvolve e o óvulo dentro dele amadurece, estimulado pelo <b>FSH</b> (hormônio folículo-estimulante, produzido pela hipófise — lembrando o Capítulo 4). Conforme o folículo cresce, ele libera quantidades crescentes de <b>estrogênio</b>, que promove a regeneração do endométrio (que havia sido eliminado na menstruação).</p>
+
+<h4 class="sub-h">Fase 2 — Ovulação (por volta do dia 14, em um ciclo de 28 dias)</h4>
+<div class="definition"><b class="term">Ovulação:</b> fase do ciclo menstrual em que ocorre a liberação do óvulo maduro por um folículo ovariano.</div>
+<p>Esse evento depende da ação de dois hormônios produzidos pela hipófise:</p>
+<ul>
+<li><b>FSH</b> — atua principalmente no início do ciclo, favorecendo a maturação do folículo ovariano.</li>
+<li><b>LH (hormônio luteinizante)</b> — sofre um pico brusco pouco antes da ovulação, e é esse pico que provoca a ruptura do folículo e a liberação do óvulo maduro na tuba uterina.</li>
+</ul>
+<p>Após a ovulação, a estrutura que resta do folículo se transforma no <b>corpo lúteo</b>, que vimos no Capítulo 8.</p>
+
+<h4 class="sub-h">Fase 3 — Fase lútea (aproximadamente dias 15 a 28)</h4>
+<p>Inicia-se logo após a ovulação. O corpo lúteo passa a produzir progesterona (e pequenas quantidades de estrogênio), tornando o endométrio mais espesso e vascularizado — criando um ambiente favorável para a implantação de um embrião, caso ocorra fecundação nesse ciclo.</p>
+
+<h4 class="sub-h">Fase 4 — Menstruação (novo ciclo, dias 1 a ~5)</h4>
+<p>Se não houver fecundação, o corpo lúteo se degenera, os níveis hormonais (especialmente progesterona) caem bruscamente, os vasos sanguíneos do endométrio se rompem, e o tecido descama — dando início a um novo ciclo.</p>
+
+<div class="diagram-wrap">
+<svg viewBox="0 0 780 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:740px;height:auto;font-family:'Quicksand',sans-serif;">
+  <line x1="70" y1="300" x2="740" y2="300" stroke="#8a8a8a" stroke-width="1.5"/>
+  <line x1="70" y1="30" x2="70" y2="300" stroke="#8a8a8a" stroke-width="1.5"/>
+  <line x1="400" y1="30" x2="400" y2="300" stroke="#ffb400" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="400" y="20" text-anchor="middle" fill="#e0940a" font-size="12" font-weight="600">Ovulação (dia 14)</text>
+
+  <!-- FSH curve -->
+  <path d="M 70 250 C 150 220, 250 190, 330 150 C 360 135, 380 140, 400 175 C 430 210, 500 250, 600 255 C 660 258, 700 255, 740 250" stroke="#0ecfb4" stroke-width="2.5" fill="none"/>
+  <!-- LH spike -->
+  <path d="M 70 270 C 200 260, 340 255, 385 250 C 398 60, 405 60, 415 250 C 500 260, 620 262, 740 260" stroke="#ffb400" stroke-width="2.5" fill="none"/>
+  <!-- Estrogen -->
+  <path d="M 70 280 C 150 275, 260 260, 340 180 C 370 145, 390 145, 400 170 C 420 210, 460 190, 520 175 C 600 155, 680 220, 740 270" stroke="#ff5da2" stroke-width="2.5" fill="none"/>
+  <!-- Progesterone -->
+  <path d="M 70 290 C 200 288, 380 288, 410 270 C 460 220, 540 130, 600 120 C 650 115, 700 180, 740 270" stroke="#5b8dff" stroke-width="2.5" fill="none"/>
+
+  <text x="90" y="315" fill="#5c5c5c" font-size="12">1</text>
+  <text x="230" y="315" fill="#5c5c5c" font-size="12">7</text>
+  <text x="395" y="315" fill="#5c5c5c" font-size="12">14</text>
+  <text x="720" y="315" fill="#5c5c5c" font-size="12">28</text>
+  <text x="405" y="335" fill="#8a8a8a" font-size="11.5" text-anchor="middle">Dias do ciclo</text>
+
+  <line x1="70" y1="285" x2="230" y2="285" stroke="#ff6f5e" stroke-width="6"/>
+  <text x="150" y="300" fill="#ff6f5e" font-size="11" text-anchor="middle">Menstruação</text>
+
+  <text x="220" y="360" fill="#0ecfb4" font-size="12" font-weight="600">— FSH</text>
+  <text x="300" y="360" fill="#ffb400" font-size="12" font-weight="600">— LH</text>
+  <text x="360" y="360" fill="#ff5da2" font-size="12" font-weight="600">— Estrogênio</text>
+  <text x="470" y="360" fill="#5b8dff" font-size="12" font-weight="600">— Progesterona</text>
+
+  <line x1="90" y1="55" x2="330" y2="55" stroke="#d8cfb8" stroke-width="1"/>
+  <text x="200" y="45" fill="#5c5c5c" font-size="11.5" text-anchor="middle" font-style="italic">Fase folicular</text>
+  <line x1="415" y1="55" x2="740" y2="55" stroke="#d8cfb8" stroke-width="1"/>
+  <text x="577" y="45" fill="#5c5c5c" font-size="11.5" text-anchor="middle" font-style="italic">Fase lútea</text>
+</svg>
+<div class="diagram-cap">Figura 9.1 — Curvas hormonais ao longo de um ciclo de 28 dias: o pico de LH desencadeia a ovulação; a progesterona domina a fase lútea.</div>
+</div>
+
+<h3 class="section-h">9.3 — Período fértil: por que ele não é só "o dia da ovulação"</h3>
+<div class="definition"><b class="term">Período fértil:</b> intervalo de dias em que há maior chance de ocorrer a fecundação. Não se resume ao dia exato da ovulação — começa cerca de 4 dias antes dela e se estende até cerca de 4 dias depois, totalizando aproximadamente 9 dias.</div>
+<div class="concept female"><span class="tag">Por que funciona assim</span>Essa janela mais ampla existe porque leva em conta o <b>tempo de vida dos espermatozoides</b> dentro do sistema genital feminino — eles podem sobreviver até cerca de 4 dias no interior do sistema reprodutor, aguardando a chegada do óvulo — somado a uma possível pequena variação no dia exato da ovulação. Em ciclos regulares de 28 dias, o período fértil costuma ocorrer entre o 10º e o 18º dia do ciclo.</div>
+
+<h3 class="section-h">9.4 — Tensão pré-menstrual (TPM): a explicação hormonal</h3>
+<div class="definition"><b class="term">Tensão pré-menstrual (TPM):</b> conjunto de sintomas físicos e emocionais que pode ocorrer nos dias que antecedem a menstruação, associado à queda acentuada dos níveis de progesterona (e, em menor grau, de estrogênio) ao final da fase lútea.</div>
+<p>Sintomas comuns incluem mudanças de humor, dores de cabeça, inchaço corporal, alterações no sono e maior sensibilidade emocional. É importante frisar: esses sintomas têm uma <b>base hormonal real e mensurável</b> — não são "frescura" nem exagero, e variam de intensidade de pessoa para pessoa.</p>
+
+<h3 class="section-h">9.5 — Absorventes: tipos e diferenças</h3>
+<p>Durante a menstruação, diferentes produtos são usados para higiene, com impactos ambientais e de reuso distintos:</p>
+<table>
+<tr><th>Tipo</th><th>Categoria</th><th>Característica</th></tr>
+<tr><td>Absorvente descartável externo</td><td>Descartável</td><td>Tipo mais comum, usado por fora do corpo</td></tr>
+<tr><td>Absorvente descartável interno</td><td>Descartável</td><td>Inserido no canal vaginal</td></tr>
+<tr><td>Coletor menstrual</td><td>Reutilizável</td><td>Copinho de silicone, inserido no canal vaginal; reutilizável após higienização correta</td></tr>
+<tr><td>Calcinha absorvente / absorvente de pano</td><td>Reutilizável</td><td>Alternativas mais sustentáveis, laváveis e reutilizáveis, com boa durabilidade</td></tr>
+</table>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 9</h4>
+<ul>
+<li>O ciclo menstrual tem quatro fases, nesta ordem: <b>menstruação → fase folicular → ovulação → fase lútea</b> (a menstruação também pode ser vista como o início/fim do ciclo).</li>
+<li><b>FSH</b> domina o início (matura o folículo); o pico de <b>LH</b> dispara a ovulação; <b>estrogênio</b> domina a fase folicular; <b>progesterona</b> domina a fase lútea.</li>
+<li>O <b>período fértil</b> dura cerca de 9 dias (4 antes e 4 depois da ovulação), por causa do tempo de sobrevivência dos espermatozoides.</li>
+<li>A <b>TPM</b> tem base hormonal real, ligada à queda de progesterona e estrogênio ao fim da fase lútea.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap10">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 10</span><h2>Fecundação e formação do embrião</h2></div>
+<p class="chapter-dek">O momento em que os dois sistemas que estudamos separadamente — masculino e feminino — finalmente se encontram, e o que acontece nos dias seguintes.</p>
+
+<h3 class="section-h">10.1 — Fecundação: definição precisa</h3>
+<div class="definition"><b class="term">Fecundação:</b> processo em que um espermatozoide se une a um óvulo, formando uma nova célula com o número completo de cromossomos (46). Ocorre normalmente dentro das tubas uterinas (Capítulo 7).</div>
+<p>Para que a fecundação aconteça, é preciso que estejam presentes, ao mesmo tempo e no mesmo local, um óvulo liberado (viável por cerca de 24 horas após a ovulação) e espermatozoides viáveis (que sobrevivem até cerca de 4 dias no sistema genital feminino) — o que reforça, de forma concreta, o conceito de período fértil visto no Capítulo 9.</p>
+
+<h3 class="section-h">10.2 — O trajeto e a barreira do óvulo</h3>
+<p>Após serem depositados no sistema genital feminino, os espermatozoides usam o movimento de suas caudas (flagelos) para percorrer o útero em direção às tubas uterinas, onde geralmente encontram o óvulo. Chegando lá, é preciso ultrapassar duas camadas protetoras que envolvem o óvulo:</p>
+<div class="definition"><b class="term">Corona radiata:</b> camada mais externa de células que envolve o óvulo, remanescente do folículo ovariano.</div>
+<div class="definition"><b class="term">Zona pelúcida:</b> camada intermediária, de natureza glicoproteica (proteínas com açúcares associados), que envolve diretamente a membrana do óvulo e regula a entrada de espermatozoides.</div>
+<p>Apenas um único espermatozoide consegue, de fato, penetrar essas camadas e unir seu núcleo ao núcleo do óvulo. Após essa fusão, mecanismos bioquímicos tornam a zona pelúcida impermeável, impedindo a entrada de outros espermatozoides — um mecanismo de segurança essencial para garantir que o número de cromossomos do futuro indivíduo permaneça correto (46, e não mais).</p>
+
+<h3 class="section-h">10.3 — Zigoto: a primeira célula de um novo indivíduo</h3>
+<div class="definition"><b class="term">Zigoto (ou célula-ovo):</b> célula diploide (46 cromossomos) formada imediatamente após a fecundação, resultado da fusão do núcleo do óvulo com o núcleo do espermatozoide. É, tecnicamente, a primeira célula do novo organismo.</div>
+<p>É importante notar que o zigoto já contém, em seu DNA, toda a informação genética necessária para o desenvolvimento do futuro indivíduo — incluindo, como vimos no Capítulo 3, os cromossomos sexuais que determinam se o desenvolvimento seguirá tipicamente na direção XX ou XY.</p>
+
+<h3 class="section-h">10.4 — Do zigoto ao embrião: a jornada até o útero</h3>
+<p>Após a fecundação, o zigoto não permanece parado — ele é conduzido pela tuba uterina em direção ao útero, e ao longo desse trajeto passa por diversas divisões celulares:</p>
+<ol>
+<li>O zigoto começa a se dividir repetidamente (cada divisão dobra o número de células), formando uma estrutura compacta de células.</li>
+<li>Após atingir entre 16 e 32 células, essa estrutura passa a ser chamada de <b>embrião</b>.</li>
+<li>O embrião continua sua jornada pela tuba uterina até alcançar o útero — um trajeto que, no total, dura cerca de vários dias após a fecundação.</li>
+<li>Ao chegar ao útero, o embrião pode se implantar na parede uterina (no endométrio já preparado, como vimos no Capítulo 8), dando início à gestação.</li>
+</ol>
+
+<div class="diagram-wrap">
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:720px;height:auto;font-family:'Quicksand',sans-serif;font-size:12px;">
+  <circle cx="60" cy="140" r="22" fill="#ff5da2"/><text x="60" y="180" text-anchor="middle" fill="#5c5c5c">Óvulo</text>
+  <circle cx="60" cy="70" r="6" fill="#5b8dff"/><text x="60" y="50" text-anchor="middle" fill="#5c5c5c">Espermatozoide</text>
+  <line x1="60" y1="80" x2="60" y2="118" stroke="#5b8dff" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="90" y1="140" x2="150" y2="140" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="200" cy="140" r="24" fill="#d94f8c"/><text x="200" y="180" text-anchor="middle" fill="#5c5c5c">Zigoto</text>
+  <line x1="230" y1="140" x2="290" y2="140" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g transform="translate(320,120)"><circle r="10" cx="0" cy="0" fill="#ffb400"/><circle r="10" cx="18" cy="0" fill="#ffb400"/><circle r="10" cx="0" cy="18" fill="#ffb400"/><circle r="10" cx="18" cy="18" fill="#ffb400"/></g>
+  <text x="340" y="185" text-anchor="middle" fill="#5c5c5c">Divisões celulares</text>
+  <line x1="380" y1="140" x2="440" y2="140" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="480" cy="140" r="24" fill="#0ecfb4"/><circle cx="480" cy="140" r="14" fill="#d3fdf3"/><text x="480" y="180" text-anchor="middle" fill="#5c5c5c">Embrião (16-32 céls.)</text>
+  <line x1="510" y1="140" x2="570" y2="140" stroke="#ff6f5e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="580" y="90" width="150" height="100" rx="8" fill="#ffe0ef" stroke="#ff5da2"/>
+  <text x="655" y="145" text-anchor="middle" fill="#c23e78" font-weight="600">Implantação no útero</text>
+</svg>
+<div class="diagram-cap">Figura 10.1 — Da fecundação à implantação: óvulo + espermatozoide → zigoto → divisões celulares → embrião → implantação no endométrio.</div>
+</div>
+
+<h3 class="section-h">10.5 — Gêmeos: idênticos versus fraternos</h3>
+<p>Este é um dos temas favoritos em provas, e a diferença é puramente uma questão de <b>quantos zigotos e quantos óvulos/espermatozoides estiveram envolvidos</b>:</p>
+<table>
+<tr><th>Tipo</th><th>Origem</th><th>Material genético</th></tr>
+<tr><td>Gêmeos idênticos (monozigóticos)</td><td>Um único zigoto que se divide em dois embriões após a fecundação</td><td>Idêntico entre os dois (mesmo DNA)</td></tr>
+<tr><td>Gêmeos fraternos (dizigóticos)</td><td>Dois óvulos diferentes liberados no mesmo ciclo, fecundados por dois espermatozoides diferentes</td><td>Tão semelhante quanto entre irmãos comuns nascidos em momentos diferentes</td></tr>
+</table>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 10</h4>
+<ul>
+<li>A <b>fecundação</b> ocorre nas tubas uterinas quando um espermatozoide atravessa a corona radiata e a zona pelúcida do óvulo e funde seu núcleo com o dele.</li>
+<li>O resultado imediato é o <b>zigoto</b>, célula diploide com 46 cromossomos — a primeira célula do novo indivíduo.</li>
+<li>Após várias divisões, ao atingir 16-32 células, a estrutura passa a ser chamada <b>embrião</b>, que viaja até o útero e pode se implantar no endométrio.</li>
+<li>Gêmeos <b>idênticos</b> vêm de um único zigoto dividido; gêmeos <b>fraternos</b> vêm de dois óvulos e dois espermatozoides diferentes.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap11">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 11</span><h2>Gestação e parto</h2></div>
+<p class="chapter-dek">Do momento da implantação até o nascimento: as estruturas que sustentam o desenvolvimento do bebê e os dois principais tipos de parto.</p>
+
+<h3 class="section-h">11.1 — Implantação (nidação): o início oficial da gestação</h3>
+<div class="definition"><b class="term">Implantação (ou nidação):</b> processo em que o embrião se fixa na parede do útero (no endométrio), marcando o início oficial da gestação.</div>
+<p>A partir desse momento, o organismo da pessoa gestante passa a desenvolver estruturas específicas, dedicadas exclusivamente a nutrir e proteger o embrião em desenvolvimento.</p>
+
+<h3 class="section-h">11.2 — Placenta: o órgão de troca</h3>
+<div class="definition"><b class="term">Placenta:</b> órgão temporário, formado durante a gestação, que permite a troca de substâncias (oxigênio, nutrientes, excretas, hormônios e anticorpos) entre o sangue da pessoa gestante e o sangue do bebê.</div>
+<div class="callout-warn"><span class="tag">Detalhe importante</span>Um ponto frequentemente mal compreendido: <b>os sangues da mãe e do bebê não se misturam diretamente.</b> As trocas de substâncias acontecem através da parede da placenta, que funciona como uma espécie de filtro seletivo — permitindo a passagem de certas substâncias (oxigênio, nutrientes) e barrando outras, sem que os dois sistemas circulatórios se conectem fisicamente.</div>
+<p>Além da troca de substâncias, a placenta também produz o hormônio <b>gonadotrofina coriônica humana (HCG)</b>, que mantém a produção de progesterona pelo corpo lúteo (lembrando o Capítulo 8), preservando o endométrio e garantindo o desenvolvimento inicial do embrião. É justamente o HCG que os testes de gravidez detectam, na urina ou no sangue.</p>
+
+<h3 class="section-h">11.3 — Cordão umbilical e saco amniótico</h3>
+<div class="definition"><b class="term">Cordão umbilical:</b> estrutura tubular que conecta o bebê à placenta, funcionando como canal de passagem para oxigênio, nutrientes e excretas.</div>
+<div class="definition"><b class="term">Saco amniótico (ou bolsa amniótica):</b> membrana preenchida por líquido amniótico que envolve o bebê, protegendo-o contra choques, ressecamento e variações bruscas de temperatura.</div>
+
+<h3 class="section-h">11.4 — Preparação para o parto</h3>
+<p>Quando a gestação se aproxima da fase final, o organismo da pessoa gestante começa a se preparar para o parto. O hormônio <b>ocitocina</b>, produzido no cérebro, promove contrações do útero, sinalizando que o nascimento está próximo. Algum tempo antes do parto, o feto geralmente se posiciona com a cabeça voltada para baixo, facilitando a passagem pelo canal vaginal.</p>
+
+<h3 class="section-h">11.5 — Parto vaginal × cesariana</h3>
+<table>
+<tr><th>Tipo de parto</th><th>Como ocorre</th><th>Quando costuma ser indicado</th></tr>
+<tr><td>Parto vaginal (ou "normal")</td><td>A bolsa amniótica se rompe, libera o líquido, e o bebê passa pelo canal vaginal</td><td>Casos em que a gestação ocorre sem complicações</td></tr>
+<tr><td>Cesariana</td><td>Cirurgia em que o bebê é retirado por um corte na região inferior do abdômen e no útero</td><td>Casos com complicações ou indicações médicas específicas</td></tr>
+</table>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 11</h4>
+<ul>
+<li>A gestação começa oficialmente na <b>implantação (nidação)</b>, quando o embrião se fixa no endométrio.</li>
+<li>A <b>placenta</b> troca substâncias entre mãe e bebê sem misturar os sangues, e produz HCG, que sustenta a progesterona no início da gestação.</li>
+<li>O <b>cordão umbilical</b> conecta o bebê à placenta; o <b>saco amniótico</b> protege o bebê contra choques e variações de temperatura.</li>
+<li>O parto pode ser <b>vaginal</b> (típico em gestações sem complicações) ou por <b>cesariana</b> (cirúrgico).</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap12">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 12</span><h2>Comparações entre conceitos semelhantes</h2></div>
+<p class="chapter-dek">Colocando lado a lado os conceitos que mais se confundem, para fixar as diferenças de uma vez por todas.</p>
+
+<h3 class="section-h">12.1 — Sistema masculino × sistema feminino, estrutura equivalente por estrutura</h3>
+<table>
+<tr><th>Função</th><th>Sistema masculino</th><th>Sistema feminino</th></tr>
+<tr><td>Gônada (produz gameta + hormônio)</td><td>Testículo</td><td>Ovário</td></tr>
+<tr><td>Gameta produzido</td><td>Espermatozoide</td><td>Óvulo</td></tr>
+<tr><td>Hormônio sexual principal</td><td>Testosterona</td><td>Estrogênio e progesterona</td></tr>
+<tr><td>Canal de transporte do gameta</td><td>Epidídimo → ducto deferente → uretra</td><td>Tuba uterina</td></tr>
+<tr><td>Órgão de cópula</td><td>Pênis</td><td>Vagina</td></tr>
+<tr><td>Produção do gameta ao longo da vida</td><td>Contínua (a partir da puberdade)</td><td>Reserva fixa, definida antes do nascimento</td></tr>
+</table>
+
+<h3 class="section-h">12.2 — FSH × LH</h3>
+<table>
+<tr><th>Aspecto</th><th>FSH</th><th>LH</th></tr>
+<tr><td>Nome completo</td><td>Hormônio folículo-estimulante</td><td>Hormônio luteinizante</td></tr>
+<tr><td>Produzido por</td><td>Hipófise</td><td>Hipófise</td></tr>
+<tr><td>Ação no homem</td><td>Estimula a espermatogênese nos túbulos seminíferos</td><td>Estimula a produção de testosterona</td></tr>
+<tr><td>Ação na mulher</td><td>Estimula a maturação do folículo ovariano</td><td>Provoca a ruptura do folículo (ovulação)</td></tr>
+</table>
+
+<h3 class="section-h">12.3 — Estrogênio × progesterona</h3>
+<table>
+<tr><th>Aspecto</th><th>Estrogênio</th><th>Progesterona</th></tr>
+<tr><td>Domina qual fase do ciclo</td><td>Fase folicular</td><td>Fase lútea</td></tr>
+<tr><td>Produzido principalmente por</td><td>Folículo em desenvolvimento</td><td>Corpo lúteo</td></tr>
+<tr><td>Papel central</td><td>Regenerar/espessar o endométrio; características sexuais</td><td>Manter e enriquecer o endométrio para gestação</td></tr>
+</table>
+
+<h3 class="section-h">12.4 — Características sexuais primárias × secundárias (retomando o Capítulo 4)</h3>
+<table>
+<tr><th>Aspecto</th><th>Primárias</th><th>Secundárias</th></tr>
+<tr><td>São o quê</td><td>Os órgãos genitais em si</td><td>Mudanças corporais fora da genitália</td></tr>
+<tr><td>Quando surgem</td><td>Vida fetal</td><td>Puberdade</td></tr>
+</table>
+
+<h3 class="section-h">12.5 — Gêmeos idênticos × fraternos (retomando o Capítulo 10)</h3>
+<table>
+<tr><th>Aspecto</th><th>Idênticos</th><th>Fraternos</th></tr>
+<tr><td>Origem</td><td>1 zigoto que se divide</td><td>2 óvulos + 2 espermatozoides</td></tr>
+<tr><td>DNA</td><td>Idêntico</td><td>Diferente (como irmãos comuns)</td></tr>
+</table>
+
+<h3 class="section-h">12.6 — Vasectomia × laqueadura: dois procedimentos, dois alvos</h3>
+<div class="definition"><b class="term">Vasectomia:</b> procedimento cirúrgico realizado no sistema genital masculino que consiste na interrupção dos ductos deferentes, por corte ou bloqueio, impedindo que os espermatozoides alcancem a uretra e sejam liberados no sêmen — sem afetar a produção de testosterona.</div>
+<div class="definition"><b class="term">Laqueadura (ligadura de trompas):</b> procedimento cirúrgico equivalente no sistema genital feminino, que interrompe as tubas uterinas, impedindo o encontro entre óvulo e espermatozoide — sem afetar a produção hormonal dos ovários.</div>
+<p>Ambos os procedimentos são métodos contraceptivos cirúrgicos, considerados de caráter permanente, e não interrompem a produção hormonal das respectivas gônadas — eles interrompem apenas o <b>trajeto de transporte</b> do gameta.</p>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 12</h4>
+<ul>
+<li>Estruturas masculinas e femininas têm papéis equivalentes: gônada, gameta, hormônio principal e canal de transporte.</li>
+<li>FSH atua no início/maturação; LH dispara eventos-chave (ovulação, produção de testosterona).</li>
+<li>Vasectomia e laqueadura interrompem canais de transporte, não a produção hormonal das gônadas.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap13">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 13</span><h2>Erros mais comuns e como evitá-los</h2></div>
+<p class="chapter-dek">Uma coletânea direta dos enganos mais frequentes em provas e no senso comum, com a correção de cada um.</p>
+
+<div class="callout-warn"><span class="tag">Erro 1</span><b>"A vagina é o mesmo que vulva."</b> Errado — vulva é o conjunto de estruturas <i>externas</i> (lábios, clitóris, aberturas); a vagina é um canal <i>interno</i> que conecta o colo do útero ao exterior.</div>
+<div class="callout-warn"><span class="tag">Erro 2</span><b>"O sêmen é feito só de espermatozoides."</b> Errado — a maior parte do volume do sêmen vem das secreções da próstata, das glândulas seminais e das glândulas bulbouretrais; os espermatozoides são uma fração pequena.</div>
+<div class="callout-warn"><span class="tag">Erro 3</span><b>"Testosterona é hormônio masculino, estrogênio é hormônio feminino, ponto final."</b> Impreciso — os dois hormônios existem nos dois organismos, em proporções diferentes; o que muda é qual é dominante.</div>
+<div class="callout-warn"><span class="tag">Erro 4</span><b>"A ovulação acontece sempre no dia 14, para todo mundo."</b> Errado — o dia 14 é uma média para ciclos regulares de 28 dias; ciclos têm duração variável entre pessoas (e até entre ciclos da mesma pessoa), então a ovulação pode ocorrer em dias diferentes.</div>
+<div class="callout-warn"><span class="tag">Erro 5</span><b>"O sangue da mãe e do bebê se misturam durante a gestação."</b> Errado — a placenta permite troca de substâncias, mas os dois sistemas circulatórios permanecem separados.</div>
+<div class="callout-warn"><span class="tag">Erro 6</span><b>"Mulheres produzem novos óvulos ao longo da vida, como os homens produzem espermatozoides."</b> Errado — a reserva de óvulos é definida antes do nascimento; não há produção contínua de novos óvulos.</div>
+<div class="callout-warn"><span class="tag">Erro 7</span><b>"Período fértil é só o dia da ovulação."</b> Impreciso — o período fértil dura cerca de 9 dias, por causa do tempo de sobrevivência dos espermatozoides no sistema genital feminino.</div>
+<div class="callout-warn"><span class="tag">Erro 8</span><b>"TPM é 'coisa da cabeça', sem explicação médica."</b> Errado — a TPM tem base hormonal mensurável, associada à queda de progesterona e estrogênio ao final da fase lútea.</div>
+<div class="callout-warn"><span class="tag">Erro 9</span><b>"A vasectomia deixa o homem sem testosterona / sem desejo sexual."</b> Errado — a vasectomia interrompe apenas o ducto deferente; os testículos continuam produzindo testosterona normalmente.</div>
+<div class="callout-warn"><span class="tag">Erro 10</span><b>"Gêmeos são sempre idênticos."</b> Errado — a maioria dos gêmeos, na verdade, é fraterna (dizigótica), originada de dois óvulos e dois espermatozoides diferentes.</div>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 13</h4>
+<ul>
+<li>Os erros mais comuns vêm de <b>generalizar demais</b> (hormônios "exclusivos" de um sexo) ou de <b>confundir estruturas semelhantes</b> (vulva/vagina) ou <b>ignorar variação biológica normal</b> (dia exato da ovulação).</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap14">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 14</span><h2>Curiosidades relevantes</h2></div>
+<p class="chapter-dek">Fatos que ajudam a fixar o conteúdo por serem, simplesmente, surpreendentes.</p>
+<ul>
+<li>Se todos os túbulos seminíferos de um único testículo fossem esticados e colocados em fila, juntos eles poderiam somar <b>dezenas de metros</b> de comprimento — tudo enovelado dentro de um órgão do tamanho de uma azeitona grande.</li>
+<li>Uma pessoa com sistema genital feminino nasce com <b>cerca de 1 a 2 milhões</b> de folículos ovarianos, mas ao longo de toda a vida fértil libera, por ovulação, apenas <b>400 a 500</b> óvulos — uma fração ínfima do total.</li>
+<li>O óvulo é a <b>maior célula do corpo humano</b> (visível a olho nu em teoria, embora minúscula); o espermatozoide é uma das <b>menores</b> — uma assimetria de tamanho enorme entre os dois gametas que se fundem na fecundação.</li>
+<li>O termo "hormônio" só foi proposto em 1905 — ou seja, por mais que hormônios sempre tenham existido no corpo humano, a <i>palavra</i> que usamos para descrevê-los tem pouco mais de cem anos.</li>
+<li>Em 1978 nasceu o primeiro bebê concebido por fertilização in vitro, um marco que hoje ajuda milhões de famílias ao redor do mundo a superar dificuldades de fertilidade.</li>
+<li>A palavra "menstruação" vem do latim <i>mensis</i>, que significa "mês" — referência direta à periodicidade mensal do ciclo.</li>
+</ul>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 14</h4>
+<ul>
+<li>Curiosidades reforçam escalas (comprimento dos túbulos, número de folículos) e a origem histórica de termos usados até hoje.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap15">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 15</span><h2>Mnemônicos e técnicas de memorização</h2></div>
+<p class="chapter-dek">Macetes testados para fixar as sequências e listas mais cobradas em prova.</p>
+
+<div class="mnemo"><span class="tag">Trajeto do espermatozoide</span><b>"T.E.D.U."</b> — <b>T</b>estículo → <b>E</b>pidídimo → <b>D</b>ucto deferente → <b>U</b>retra. Pense em "TEDU levou o espermatozoide pra fora."</div>
+<div class="mnemo"><span class="tag">Fases do ciclo menstrual, em ordem</span><b>"M.F.O.L."</b> — <b>M</b>enstruação → <b>F</b>ase folicular → <b>O</b>vulação → fase <b>L</b>útea. Pense na frase: "Minha Fase Ovula em L (última)".</div>
+<div class="mnemo"><span class="tag">Glândulas acessórias do sêmen</span><b>"P.S.B."</b> — <b>P</b>róstata, <b>S</b>eminais (glândulas), <b>B</b>ulbouretrais — na ordem em que aparecem, de cima para baixo, no trajeto até a uretra.</div>
+<div class="mnemo"><span class="tag">FSH × LH — quem faz o quê</span>"<b>F</b> de FSH = <b>F</b>olículo (estimula o folículo a crescer). <b>L</b> de LH = <b>L</b>ibera o óvulo (dispara a ovulação)."</div>
+<div class="mnemo"><span class="tag">Progesterona</span>O próprio nome já ensina: <b>PRO-GESTA-ção</b> — hormônio "a favor da gestação", que prepara o endométrio para receber um embrião.</div>
+<div class="mnemo"><span class="tag">Estruturas internas femininas, de dentro para fora</span><b>"O.T.U.V."</b> — <b>O</b>vário → <b>T</b>uba uterina → <b>U</b>tero → <b>V</b>agina.</div>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 15</h4>
+<ul>
+<li>Mnemônicos por sigla (TEDU, MFOL, PSB, OTUV) fixam a <b>ordem</b> de estruturas e fases — o tipo de informação mais cobrado em prova.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap16">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 16</span><h2>Exercícios de diferentes níveis, com gabarito comentado</h2></div>
+<p class="chapter-dek">Inclui as questões do seu material didático (identificadas como "Do livro-texto") e exercícios originais adicionais, organizados em três níveis. Tente resolver antes de clicar em "Ver resposta comentada".</p>
+
+<h3 class="section-h">16.1 — Nível básico</h3>
+
+<div class="exercise">
+<span class="ex-level lvl-basico">Básico · 1</span>
+<p><b>Quais são as duas gônadas do corpo humano, uma em cada sistema genital?</b></p>
+<button class="reveal-btn" onclick="toggleAns('b1')">Ver resposta comentada</button>
+<div class="answer-box" id="b1"><b>Resposta:</b> Testículo (sistema masculino) e ovário (sistema feminino). <b>Por quê:</b> gônada é definida (Cap. 3) como o órgão que produz gametas e hormônios sexuais ao mesmo tempo — só testículo e ovário cumprem essa dupla função.</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-basico">Básico · 2</span>
+<p><b>Cite os dois gametas humanos e diga onde cada um é produzido.</b></p>
+<button class="reveal-btn" onclick="toggleAns('b2')">Ver resposta comentada</button>
+<div class="answer-box" id="b2"><b>Resposta:</b> Espermatozoide, produzido nos túbulos seminíferos dos testículos; óvulo, que amadurece nos folículos ovarianos dentro dos ovários.</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-basico">Básico · 3</span>
+<p><b>Qual estrutura conecta o testículo ao ducto deferente e é responsável por amadurecer os espermatozoides?</b></p>
+<button class="reveal-btn" onclick="toggleAns('b3')">Ver resposta comentada</button>
+<div class="answer-box" id="b3"><b>Resposta:</b> O epidídimo. É lá que os espermatozoides, ainda imóveis quando saem do testículo, desenvolvem capacidade de locomoção.</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-basico">Básico · 4</span>
+<p><b>O que é a vulva, e por que ela não deve ser chamada de "vagina"?</b></p>
+<button class="reveal-btn" onclick="toggleAns('b4')">Ver resposta comentada</button>
+<div class="answer-box" id="b4"><b>Resposta:</b> Vulva é o conjunto de estruturas genitais externas femininas (grandes e pequenos lábios, clitóris, aberturas da uretra e vagina). A vagina é apenas o canal interno que liga o colo do útero ao exterior — ou seja, a vagina é uma das partes relacionadas à vulva, mas não é sinônimo dela.</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-basico">Básico · 5</span>
+<p><b>Quais hormônios são liberados pela hipófise para comandar as gônadas?</b></p>
+<button class="reveal-btn" onclick="toggleAns('b5')">Ver resposta comentada</button>
+<div class="answer-box" id="b5"><b>Resposta:</b> FSH (hormônio folículo-estimulante) e LH (hormônio luteinizante), chamados em conjunto de gonadotrofinas.</div>
+</div>
+
+<h3 class="section-h">16.2 — Nível intermediário</h3>
+
+<div class="exercise">
+<span class="ex-level lvl-intermediario">Intermediário · 6</span>
+<p><b>Explique, com suas palavras, por que os testículos ficam localizados fora da cavidade abdominal.</b></p>
+<button class="reveal-btn" onclick="toggleAns('i6')">Ver resposta comentada</button>
+<div class="answer-box" id="i6"><b>Resposta esperada:</b> A produção de espermatozoides (espermatogênese) exige uma temperatura de 2 a 4°C abaixo da temperatura corporal interna. Se os testículos ficassem dentro do abdômen, a temperatura normal do corpo prejudicaria essa produção. Por isso, eles ficam na bolsa escrotal, uma estrutura externa que, através do músculo cremaster, consegue regular a distância dos testículos em relação ao corpo conforme a temperatura ambiente.</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-intermediario">Intermediário · 7</span>
+<p><b>Diferencie corpo lúteo de folículo ovariano, explicando a relação entre os dois.</b></p>
+<button class="reveal-btn" onclick="toggleAns('i7')">Ver resposta comentada</button>
+<div class="answer-box" id="i7"><b>Resposta esperada:</b> O folículo ovariano é a estrutura que abriga e amadurece o óvulo <i>antes</i> da ovulação, produzindo principalmente estrogênio. Após a ovulação, o que resta do folículo (já sem o óvulo, que foi liberado) se transforma no corpo lúteo, que passa a produzir principalmente progesterona. Portanto, corpo lúteo é literalmente o "que sobra" do folículo depois da ovulação — são a mesma estrutura em dois momentos diferentes.</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-intermediario">Intermediário · 8</span>
+<p><b>Um casal está tentando engravidar. Explique, em termos hormonais, por que ter relações apenas no dia exato calculado da ovulação pode não ser a melhor estratégia, e o que seria mais eficaz.</b></p>
+<button class="reveal-btn" onclick="toggleAns('i8')">Ver resposta comentada</button>
+<div class="answer-box" id="i8"><b>Resposta esperada:</b> O período fértil não se limita ao dia da ovulação — ele começa cerca de 4 dias antes e vai até 4 dias depois, porque os espermatozoides conseguem sobreviver até cerca de 4 dias dentro do sistema genital feminino, aguardando a liberação do óvulo. Concentrar relações apenas no dia "calculado" da ovulação ignora essa margem e também o fato de que o dia exato da ovulação pode variar de ciclo para ciclo. Ter relações ao longo de toda a janela do período fértil aumenta as chances de haver espermatozoides viáveis no momento em que o óvulo for liberado.</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-intermediario">Intermediário · 9</span>
+<p><b>Explique por que a vasectomia não reduz a produção de testosterona nem a libido, mesmo impedindo a gravidez.</b></p>
+<button class="reveal-btn" onclick="toggleAns('i9')">Ver resposta comentada</button>
+<div class="answer-box" id="i9"><b>Resposta esperada:</b> A vasectomia interrompe apenas os ductos deferentes — o canal de <i>transporte</i> dos espermatozoides até a uretra. Ela não afeta os testículos em si, que continuam funcionando normalmente como glândula, produzindo testosterona e liberando-a diretamente no sangue (função endócrina, que não depende do ducto deferente). Os espermatozoides continuam sendo produzidos, mas, sem conseguir sair pelo ducto interrompido, são reabsorvidos pelo próprio corpo.</div>
+</div>
+
+<h3 class="section-h">16.3 — Nível avançado</h3>
+
+<div class="exercise">
+<span class="ex-level lvl-avancado">Avançado · 10</span>
+<p><b>Compare a espermatogênese e a formação dos óvulos quanto a: (a) quando o processo começa; (b) se é contínuo ou finito; (c) a implicação disso para a fertilidade ao longo da vida.</b></p>
+<button class="reveal-btn" onclick="toggleAns('a10')">Ver resposta comentada</button>
+<div class="answer-box" id="a10"><b>Resposta esperada:</b> (a) A formação dos óvulos (mais precisamente, dos folículos que os contêm) ocorre majoritariamente ainda na vida fetal, antes do nascimento; já a espermatogênese só começa, de fato, na puberdade. (b) A produção de espermatozoides é contínua, renovando-se ao longo de toda a vida adulta; a reserva de óvulos, ao contrário, é finita e fixada antes do nascimento — não há reposição. (c) Isso implica que a fertilidade masculina, embora também diminua com a idade, tende a se estender por mais tempo, enquanto a fertilidade feminina está mais diretamente ligada ao esgotamento gradual da reserva de folículos, culminando na menopausa.</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-avancado">Avançado · 11</span>
+<p><b>Uma pessoa relata sintomas de humor alterado, inchaço e sensibilidade emocional recorrentes, sempre nos 3 a 5 dias antes da menstruação. Explique o mecanismo hormonal por trás disso, citando os hormônios envolvidos e a fase do ciclo.</b></p>
+<button class="reveal-btn" onclick="toggleAns('a11')">Ver resposta comentada</button>
+<div class="answer-box" id="a11"><b>Resposta esperada:</b> Esse é o quadro de tensão pré-menstrual (TPM). Ele ocorre ao final da fase lútea, quando, na ausência de fecundação, o corpo lúteo se degenera, provocando uma queda acentuada nos níveis de progesterona (e, em menor grau, de estrogênio). Essa queda hormonal brusca está associada aos sintomas físicos e emocionais característicos da TPM, que antecedem a menstruação (o início de um novo ciclo, com a descamação do endométrio).</div>
+</div>
+
+<div class="exercise">
+<span class="ex-level lvl-avancado">Avançado · 12</span>
+<p><b>Explique, em uma cadeia lógica completa, o que aconteceria com o ciclo menstrual se a hipófise parasse totalmente de liberar LH, mas continuasse liberando FSH normalmente.</b></p>
+<button class="reveal-btn" onclick="toggleAns('a12')">Ver resposta comentada</button>
+<div class="answer-box" id="a12"><b>Resposta esperada:</b> O FSH continuaria estimulando o crescimento do folículo ovariano e a produção de estrogênio normalmente — então a fase folicular ocorreria de forma relativamente normal. Porém, como é o pico de LH que provoca a ruptura do folículo e a liberação do óvulo, a ovulação não aconteceria. Sem ovulação, não se formaria o corpo lúteo, então não haveria a produção elevada de progesterona característica da fase lútea. O ciclo ficaria "travado" numa fase folicular prolongada, sem ovulação e, consequentemente, sem possibilidade de fecundação naquele ciclo.</div>
+</div>
+
+<hr class="div">
+<h3 class="section-h">16.4 — Questões do seu material didático (comentadas)</h3>
+<p style="color:var(--ink-soft);font-size:14.5px;">As questões abaixo são as mesmas presentes nas páginas "Agora é com você" e "Explore seus conhecimentos" do seu livro-texto, agora com resposta comentada.</p>
+
+<details class="acc">
+<summary>Página 52-53 — Questão 1: Identificação das figuras (sistemas genitais)</summary>
+<div class="acc-body">
+<p><b>a) Qual é o sistema genital masculino e qual é o feminino?</b><br>A figura 1 (com útero em formato de "T invertido" e a seta A) é o sistema genital <b>feminino</b>. A figura 2 (com a seta B apontando para as gônadas ovaladas na base) é o sistema genital <b>masculino</b>.</p>
+<p><b>b) Estruturas a identificar:</b> pênis e uretra (visíveis na figura 2, na estrutura central alongada); próstata (glândula na base da bexiga, figura 2); epidídimo (estrutura junto ao testículo, figura 2); ducto deferente (canal que sai do epidídimo, figura 2); vagina (canal inferior, figura 1); útero (estrutura central, figura 1); tuba uterina (os dois "braços" superiores, figura 1).</p>
+<p><b>c) Estrutura A (ovário):</b> hormônio(s) que produz: estrogênio e progesterona. Função: o estrogênio promove o desenvolvimento das características sexuais femininas e regula o ciclo menstrual; a progesterona prepara e mantém o endométrio para uma possível gestação.<br><b>Estrutura B (testículo):</b> hormônio que produz: testosterona. Função: promove o desenvolvimento das características sexuais masculinas e estimula a produção de espermatozoides.</p>
+</div>
+</details>
+
+<details class="acc">
+<summary>Página 52 — Questão 2: Ordem das fases do desenvolvimento reprodutivo feminino</summary>
+<div class="acc-body">
+<p>A ordem lógica, do ponto de vista hormonal, é: primeiro a hipófise precisa "ligar" o sistema; depois os níveis de estrogênio sobem; depois os óvulos amadurecem; e só então o ciclo menstrual (com a menarca) tem início.</p>
+<p><b>Ordem correta:</b> <b>1.</b> IV (Ação da hipófise estimulando os ovários) → <b>2.</b> I (Aumento dos níveis de estrogênio) → <b>3.</b> III (Maturação dos óvulos nos ovários) → <b>4.</b> II (Início do ciclo menstrual).</p>
+<p><b>Por que essa ordem:</b> a hipófise precisa estimular os ovários (IV) antes de qualquer coisa; essa estimulação é o que causa o aumento de estrogênio (I); o estrogênio, por sua vez, participa do processo de maturação dos óvulos nos folículos (III); e é o conjunto desses processos amadurecendo que culmina no início dos ciclos menstruais regulares, ou seja, na menarca (II).</p>
+</div>
+</details>
+
+<details class="acc">
+<summary>Página 52-53 — Questão 3: Texto sobre infertilidade</summary>
+<div class="acc-body">
+<p><b>a) Como os hormônios sexuais femininos podem estar relacionados à infertilidade feminina?</b> Resposta esperada: como o ciclo menstrual depende de uma sequência coordenada de hormônios (GnRH, FSH, LH, estrogênio, progesterona), qualquer desequilíbrio nessa cadeia — por exemplo, níveis insuficientes de FSH ou LH, ou uma resposta inadequada dos ovários a esses hormônios — pode impedir a maturação correta do óvulo ou a ovulação, dificultando ou impossibilitando a fecundação. Como o texto indica, distúrbios hormonais são apontados como a principal causa de infertilidade feminina.</p>
+<p><b>b) Quais estruturas do sistema genital masculino estão diretamente envolvidas na infertilidade masculina?</b> Resposta esperada: os testículos (responsáveis pela produção dos espermatozoides e pela testosterona) e, de forma mais ampla, as estruturas relacionadas à qualidade e ao transporte do esperma — já que o texto menciona que, no homem, a causa mais comum é a má qualidade do esperma, o que está diretamente relacionado ao processo de espermatogênese nos túbulos seminíferos dos testículos.</p>
+</div>
+</details>
+
+<details class="acc">
+<summary>Página 59 — Questão 1: Cálculo de datas do ciclo menstrual</summary>
+<div class="acc-body">
+<p>Dados: ciclo regular de 28 dias; primeiro dia da última menstruação em 10 de março.</p>
+<p><b>a) Data aproximada da ovulação:</b> a ovulação ocorre, em média, 14 dias após o início da menstruação em um ciclo de 28 dias. 10 de março + 14 dias = <b>24 de março, aproximadamente</b>.</p>
+<p><b>b) Período fértil:</b> de 4 dias antes a 4 dias depois da ovulação, ou seja, aproximadamente de <b>20 a 28 de março</b>.</p>
+<p><b>c) Fases:</b> a <b>fase folicular</b> vai do 1º dia da menstruação (10 de março) até a ovulação (24 de março). A <b>fase lútea</b> vai do dia seguinte à ovulação (25 de março) até o início da próxima menstruação, esperada para cerca de 28 dias após 10 de março, ou seja, por volta de <b>7 de abril</b>.</p>
+</div>
+</details>
+
+<details class="acc">
+<summary>Página 59 — Questão 2: Diagrama ovulação → fecundação → sim/não</summary>
+<div class="acc-body">
+<p><b>a) De que forma a ovulação influencia a fecundação?</b> A ovulação é o que disponibiliza o óvulo maduro na tuba uterina; sem óvulo liberado, não há como ocorrer a fecundação, já que ela depende diretamente da presença simultânea de um óvulo viável e de espermatozoides viáveis no mesmo local.</p>
+<p><b>b) O que ocorre nas etapas 1 e 2?</b> Na etapa <b>1 (fecundação = sim):</b> ocorre a formação do zigoto, suas divisões celulares, a formação do embrião e sua implantação no endométrio, dando início à gestação — o corpo lúteo se mantém ativo (estimulado pelo HCG) e continua produzindo progesterona. Na etapa <b>2 (fecundação = não):</b> o corpo lúteo se degenera, os níveis de progesterona caem bruscamente, o endométrio descama, e ocorre a menstruação, reiniciando o ciclo.</p>
+</div>
+</details>
+
+<details class="acc">
+<summary>Página 60 — Questão 3: Estruturas 1 e 2 na imagem do feto</summary>
+<div class="acc-body">
+<p><b>a) Identificação e função:</b> a estrutura <b>1</b>, que aparece na parte superior conectando o bebê à parede uterina/placenta, corresponde ao <b>cordão umbilical</b> — canal que conduz oxigênio, nutrientes e excretas entre o bebê e a placenta. A estrutura <b>2</b>, logo abaixo, corresponde à <b>placenta</b> — órgão que realiza a troca de substâncias entre o sangue da gestante e o sangue do bebê, sem misturá-los, e que também produz o hormônio HCG.</p>
+<p><b>b) Tipo de parto em gestações sem complicações:</b> o <b>parto vaginal</b> (ou parto normal) costuma ser o mais indicado quando não há complicações na gestação.</p>
+</div>
+</details>
+
+<details class="acc">
+<summary>Página 60 — Explore seus conhecimentos, Questão 1: Glândulas da ejaculação</summary>
+<div class="acc-body">
+<p><b>a) Quais são essas glândulas?</b> Próstata, glândulas seminais (vesículas seminais) e glândulas bulbouretrais.</p>
+<p><b>b) Função das secreções:</b> a próstata produz um líquido esbranquiçado que auxilia na mobilidade dos espermatozoides; as glândulas seminais produzem um fluido nutritivo e viscoso (rico em frutose) que ajuda na movimentação dos espermatozoides e reduz a acidez do ambiente vaginal; as glândulas bulbouretrais liberam um líquido lubrificante que neutraliza a acidez residual da urina na uretra, criando um ambiente mais propício à sobrevivência dos espermatozoides.</p>
+</div>
+</details>
+
+<details class="acc">
+<summary>Página 60 — Explore seus conhecimentos, Questão 2: Vasectomia</summary>
+<div class="acc-body">
+<p><b>a) Estrutura onde se realiza a vasectomia:</b> os <b>ductos (dutos) deferentes</b> — os canais que conduzem os espermatozoides do epidídimo até a uretra. A vasectomia interrompe esses ductos por corte ou bloqueio, impedindo a passagem dos espermatozoides sem afetar a produção hormonal dos testículos.</p>
+</div>
+</details>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 16</h4>
+<ul>
+<li>Exercícios básicos fixam definições diretas; intermediários pedem explicação de mecanismos; avançados exigem encadear várias etapas de um processo (raciocínio "em cadeia").</li>
+<li>As questões do material didático foram todas comentadas, com foco no <b>porquê</b> de cada resposta, não apenas na resposta em si.</li>
+</ul>
+</div>
+</div>
+
+<div class="chapter" id="cap17">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 17</span><h2>Perguntas frequentes</h2></div>
+<p class="chapter-dek">Dúvidas recorrentes de estudantes, respondidas de forma direta.</p>
+
+<details class="acc"><summary>Por que a puberdade não começa na mesma idade para todo mundo?</summary><div class="acc-body">Porque o "gatilho" que inicia a puberdade — o começo dos pulsos de GnRH no hipotálamo — é influenciado por múltiplos fatores individuais, incluindo genética, estado nutricional e saúde geral. Por isso existe uma faixa etária considerada normal (geralmente entre 9 e 14 anos), em vez de uma idade fixa e única.</div></details>
+
+<details class="acc"><summary>Se os hormônios masculinos e femininos existem nos dois organismos, o que realmente diferencia um corpo do outro?</summary><div class="acc-body">A diferença central está na <b>proporção dominante</b>: no organismo com testículos, a testosterona é produzida em quantidade muito maior que estrogênio/progesterona, e o oposto ocorre no organismo com ovários. É essa proporção — não a simples presença ou ausência — que direciona o desenvolvimento das características sexuais.</div></details>
+
+<details class="acc"><summary>Por que às vezes a menstruação atrasa mesmo sem gravidez?</summary><div class="acc-body">O ciclo menstrual depende de uma cadeia hormonal sensível (hipotálamo → hipófise → ovários), que pode ser influenciada por estresse, alterações de sono, mudanças de peso, prática intensa de exercícios e outros fatores. Isso pode alterar o tempo de maturação do folículo, atrasando ou adiantando a ovulação e, consequentemente, a menstruação seguinte.</div></details>
+
+<details class="acc"><summary>Um espermatozoide "escolhe" qual óvulo fecundar?</summary><div class="acc-body">Não no sentido de uma decisão consciente. O processo envolve competição entre milhões de espermatozoides (a grande maioria não sobrevive ao trajeto) e mecanismos bioquímicos entre a superfície do espermatozoide e as camadas protetoras do óvulo (corona radiata e zona pelúcida) que permitem, geralmente, que apenas um único espermatozoide consiga completar a fecundação.</div></details>
+
+<details class="acc"><summary>É verdade que o óvulo é a maior célula do corpo humano?</summary><div class="acc-body">Sim — o óvulo humano é consideravelmente maior do que a maioria das outras células do corpo, incluindo o espermatozoide, que está entre as menores. Essa diferença de tamanho reflete papéis diferentes: o óvulo carrega reservas de nutrientes para as primeiras divisões celulares após a fecundação, enquanto o espermatozoide é otimizado para mobilidade.</div></details>
+
+<details class="acc"><summary>A menopausa acontece de um dia para o outro?</summary><div class="acc-body">Não. A menopausa em si é definida como a última menstruação, mas ela é identificada apenas retrospectivamente (depois de 12 meses sem menstruar). O processo de transição, com ciclos cada vez mais irregulares, costuma se estender por um período de alguns anos antes da última menstruação.</div></details>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 17</h4>
+<ul><li>A maioria das dúvidas recorrentes se resolve voltando a dois conceitos centrais: a cadeia hormonal hipotálamo-hipófise-gônadas e a ideia de que hormônios "masculinos" e "femininos" coexistem, em proporções diferentes, nos dois organismos.</li></ul>
+</div>
+</div>
+
+<div class="chapter" id="cap18">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 18</span><h2>Revisão geral</h2></div>
+<p class="chapter-dek">Um mapa mental em texto, conectando todos os capítulos em uma única cadeia lógica — ideal para revisar antes de uma prova.</p>
+
+<div class="concept gold">
+<span class="tag">Cadeia lógica completa do curso</span>
+<p><b>1.</b> O corpo é organizado em células → tecidos → órgãos → sistemas (Cap. 1). <b>2.</b> O sistema reprodutor existe em duas versões complementares, cada uma produzindo um tipo de gameta haploide a partir de gônadas que também funcionam como glândulas (Cap. 3). <b>3.</b> Na puberdade, o hipotálamo ativa a hipófise (FSH e LH), que ativa as gônadas, que produzem os hormônios sexuais responsáveis pelas características primárias e secundárias (Cap. 4). <b>4.</b> No sistema masculino, os testículos produzem espermatozoides continuamente (espermatogênese) e testosterona; o espermatozoide percorre epidídimo → ducto deferente → uretra, recebendo secreções de três glândulas acessórias no caminho (Cap. 5-6). <b>5.</b> No sistema feminino, os ovários guardam uma reserva fixa de óvulos desde o nascimento e produzem estrogênio e progesterona; o ciclo menstrual organiza, em quatro fases, a maturação e liberação mensal de um óvulo e a preparação do endométrio (Cap. 7-9). <b>6.</b> Se um espermatozoide encontra um óvulo na tuba uterina, ocorre a fecundação, formando um zigoto que se desenvolve em embrião e pode se implantar no útero (Cap. 10). <b>7.</b> A partir da implantação, a placenta, o cordão umbilical e o saco amniótico sustentam o desenvolvimento até o parto (Cap. 11).</p>
+</div>
+
+<h3 class="section-h">18.1 — Os 12 conceitos que você definitivamente precisa lembrar</h3>
+<ol>
+<li><b>Gônada</b> = órgão que produz gameta + hormônio (testículo / ovário).</li>
+<li><b>Gameta</b> haploide (23 cromossomos) = espermatozoide / óvulo.</li>
+<li>Eixo <b>hipotálamo → hipófise → gônadas</b> comanda toda a puberdade.</li>
+<li><b>FSH</b> matura o folículo/estimula a espermatogênese; <b>LH</b> dispara a ovulação/estimula testosterona.</li>
+<li><b>Testosterona</b>: ação ampla (órgãos sexuais, músculos, ossos, pele, sangue, humor).</li>
+<li><b>Trajeto do espermatozoide:</b> testículo → epidídimo → ducto deferente → uretra.</li>
+<li><b>Sêmen</b> = espermatozoides + secreções de 3 glândulas (próstata, seminais, bulbouretrais).</li>
+<li><b>Reserva folicular feminina</b> é fixa desde o nascimento — sem reposição.</li>
+<li><b>Estrogênio</b> domina a fase folicular; <b>progesterona</b> domina a fase lútea (via corpo lúteo).</li>
+<li><b>Período fértil</b> ≈ 9 dias (4 antes + dia da ovulação + 4 depois).</li>
+<li><b>Fecundação</b> nas tubas uterinas → zigoto → embrião → implantação no endométrio.</li>
+<li><b>Placenta</b> troca substâncias sem misturar sangues; produz HCG.</li>
+</ol>
+
+<div class="chapter-summary">
+<h4>Resumo do capítulo 18</h4>
+<ul><li>Toda a matéria pode ser reconstruída a partir de uma única cadeia lógica: organização do corpo → gônadas e gametas → eixo hormonal da puberdade → sistemas masculino e feminino em detalhe → fecundação → gestação.</li></ul>
+</div>
+</div>
+
+<div class="chapter" id="cap19">
+<div class="chapter-head"><span class="chapter-num">CAPÍTULO 19</span><h2>Conclusão e próximos assuntos</h2></div>
+<p class="chapter-dek">Fechando o curso e apontando o caminho para quem quiser ir além.</p>
+
+<p>Ao longo destes 19 capítulos, você percorreu o sistema reprodutor humano do jeito que um curso universitário faria: começando pela história de como esse conhecimento foi construído, passando pelos fundamentos celulares e hormonais, detalhando cada órgão dos dois sistemas genitais, e terminando na fecundação e no desenvolvimento de uma nova vida. O fio condutor de tudo isso foi sempre o mesmo: <b>nenhum órgão funciona sozinho</b> — cada estrutura só faz sentido dentro da cadeia hormonal e anatômica que a conecta às demais.</p>
+
+<h3 class="section-h">19.1 — Para onde ir a partir daqui</h3>
+<p>Se você quiser aprofundar ainda mais este tema no futuro (Ensino Médio e além), estes são os próximos assuntos naturais:</p>
+<ul>
+<li><b>Genética e hereditariedade</b> — como as características passam de pais para filhos através dos gametas (Leis de Mendel, cromossomos, genes).</li>
+<li><b>Divisão celular detalhada</b> — mitose e meiose em profundidade, incluindo as fases específicas (prófase, metáfase, anáfase, telófase).</li>
+<li><b>Métodos contraceptivos</b> — mecanismos hormonais e de barreira, e como cada um interage com o ciclo que você aprendeu neste curso.</li>
+<li><b>Infecções sexualmente transmissíveis (ISTs)</b> — prevenção e cuidado com a saúde reprodutiva.</li>
+<li><b>Embriologia avançada</b> — as camadas germinativas e como cada órgão do corpo se forma a partir delas.</li>
+</ul>
+
+<div class="concept">
+<span class="tag">Palavra final</span>
+<p>Este é um dos temas mais importantes — e mais cercados de desinformação — que você vai estudar na escola. Quanto mais preciso e sem vergonha for o seu vocabulário técnico sobre o próprio corpo, mais preparado você estará para tomar decisões informadas sobre sua saúde ao longo da vida.</p>
+</div>
+</div>
+
+<footer class="book-end">
+<hr class="div">
+<p><b>Sistema Reprodutor Humano — Curso Completo</b> · Material de estudo construído a partir do conteúdo do seu livro-texto de Ciências (8º ano), com aprofundamento adicional em nível universitário.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+function toggleAns(id){
+  var el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+// Scrollspy + progress bar
+(function(){
+  var links = document.querySelectorAll('#tocNav a');
+  var sections = [];
+  links.forEach(function(a){
+    var id = a.getAttribute('href').substring(1);
+    var el = document.getElementById(id);
+    if(el) sections.push({link:a, el:el});
+  });
+  var mainEl = document.getElementById('mainScroll');
+  function onScroll(){
+    var scrollPos = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(100, Math.round((scrollPos/docHeight)*100)) : 0;
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progPct').textContent = pct + '%';
+
+    var current = sections[0];
+    var refPoint = scrollPos + 140;
+    sections.forEach(function(s){
+      if(s.el.offsetTop <= refPoint) current = s;
+    });
+    links.forEach(function(a){a.classList.remove('active');});
+    if(current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
